@@ -33,7 +33,7 @@ jobs:
           # 404'd the download. Pinning also means the binary that installs our
           # verified tools is itself a known one, checked against sha256 below.
           # Bump both together — the hash is of the extracted linux-x64 binary.
-          version: 2026.9.1
+          version: v2026.9.1
           sha256: c98423c8470d6dc416d9f7036d0646d8ef5ae92ad9186907f8fcc84cbe7db4ea
           install: true
           install_args: node pnpm # lefthook is only for local Git hooks, so CI skips it
