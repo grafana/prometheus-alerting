@@ -150,7 +150,7 @@ describe('GroupEditPage', () => {
     await user.tab();
 
     const intervalError = await screen.findByText('Invalid duration format. Use formats like 1m, 30s, 1h.');
-    await user.click(screen.getByRole('button', { name: '5m' }));
+    await user.click(screen.getByRole('radio', { name: '5m' }));
 
     expect(intervalInput).toHaveValue('5m');
     await waitFor(() => expect(intervalError).not.toBeInTheDocument());
