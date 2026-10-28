@@ -41,6 +41,7 @@ export function EvaluationIntervalInput({ value, onChange, onBlur }: EvaluationI
       />
       <RadioButtonGroup
         aria-label={t('alerting.group-edit.interval-label', 'Evaluation interval')}
+        className={styles.radioGroup}
         options={QUICK_INTERVAL_OPTIONS}
         value={value}
         size="sm"
@@ -56,5 +57,8 @@ export function EvaluationIntervalInput({ value, onChange, onBlur }: EvaluationI
 const getStyles = () => ({
   input: css({
     maxWidth: '200px',
+  }),
+  radioGroup: css({
+    alignSelf: 'flex-start',
   }),
 });
