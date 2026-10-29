@@ -27,7 +27,7 @@ test.describe('Group Edit', () => {
   test('updates the evaluation interval', async ({ groupEditPage, mimirRuler }) => {
     await groupEditPage.goto(mimirRuler.uid, mimirRuler.namespace, mimirRuler.groupName);
     await groupEditPage.waitForLoad();
-    await groupEditPage.pageContent.getByRole('button', { name: '30s', exact: true }).click();
+    await groupEditPage.pageContent.getByRole('radio', { name: '30s', exact: true }).click();
     await groupEditPage.saveButton.click();
     await expect
       .poll(
@@ -71,7 +71,7 @@ rules:
 
     await groupEditPage.goto(mimirRuler.uid, mimirRuler.namespace, groupName);
     await groupEditPage.waitForLoad();
-    await groupEditPage.pageContent.getByRole('button', { name: '30s', exact: true }).click();
+    await groupEditPage.pageContent.getByRole('radio', { name: '30s', exact: true }).click();
     await groupEditPage.saveButton.click();
 
     // The payload used to be rebuilt from name, interval and rules alone, so a group edit dropped
