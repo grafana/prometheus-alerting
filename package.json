@@ -92,7 +92,7 @@
     "@grafana/schema": "~13.1.8",
     "@grafana/ui": "~13.1.8",
     "@hello-pangea/dnd": "^18.0.1",
-    "@hookform/resolvers": "^5.9.2",
+    "@hookform/resolvers": "^6.0.0",
     "@popperjs/core": "^2.11.8",
     "@react-hookz/web": "^26.1.0",
     "@reduxjs/toolkit": "^2.13.0",
