@@ -88,7 +88,7 @@
     "@grafana/i18n": "~13.1.8",
     "@grafana/plugin-ui": "^0.17.8",
     "@grafana/runtime": "~13.1.8",
-    "@grafana/scenes": "^8.22.0",
+    "@grafana/scenes": "^9.0.0",
     "@grafana/schema": "~13.1.8",
     "@grafana/ui": "~13.1.8",
     "@hello-pangea/dnd": "^18.0.1",
