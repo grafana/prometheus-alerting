@@ -17,8 +17,8 @@ const BROWSERSLIST_FILE = path.resolve(process.cwd(), '.browserslistrc');
  * for that code already existed and passed the whole time. Running them through swc means a bug
  * like that fails a test instead of only showing up in a build.
  *
- * These options mirror the swc-loader options in the scaffolded webpack config, with the same
- * browser-list-derived target the override in `webpack.config.ts` sets up — keep them in step.
+ * These options mirror the builtin:swc-loader options in the scaffolded rspack config, with the same
+ * browser-list-derived target the override in `rspack.config.ts` sets up — keep them in step.
  *
  * To check this is actually doing something, temporarily put `chrome 60` in `.browserslistrc`:
  * the duration tests in `src/utils/time.utils.test.ts` should start failing.
@@ -49,7 +49,7 @@ const swcBuildTarget = (): Plugin => {
         sourceMaps: true,
         jsc: {
           parser: { syntax: 'typescript', tsx: true, decorators: false, dynamicImport: true },
-          // Matches the React 18 runtime exception in webpack.config.ts.
+          // Matches the React 18 runtime exception in rspack.config.ts.
           transform: { react: { runtime: 'automatic', development: false } },
         },
         // No `targets` here on purpose — that's what makes swc read `.browserslistrc` itself.

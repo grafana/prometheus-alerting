@@ -43,6 +43,9 @@ packages:
   - 'packages/*'
 
 allowBuilds:
+  # Pulled in by sass for its own --watch mode, which the build never uses. It ships prebuilt
+  # binaries, so its install script (a native rebuild fallback) isn't needed.
+  '@parcel/watcher': false
   '@swc/core': true
   core-js: false
   esbuild: true

@@ -31,7 +31,7 @@
       minimumReleaseAge: '3 days',
     },
     {
-      // Hold react-router on 6.x. It is a webpack external (see
+      // Hold react-router on 6.x. It is a bundler external (see
       // .config/bundler/externals.ts), so Grafana supplies the router at runtime and
       // the version declared here only drives types and unit tests. @grafana/scenes
       // peer-requires react-router-dom ^6.28.0, so 6.x is what keeps the declared
@@ -58,7 +58,7 @@
     },
     {
       // typescript-eslint 8 refuses to run on TypeScript 7 ("does not support TS 7.0"), and TS 7
-      // has no compiler API for fork-ts-checker-webpack-plugin to use either. Widen this once
+      // has no compiler API for ts-checker-rspack-plugin to use either. Widen this once
       // typescript-eslint supports it.
       matchPackageNames: ['typescript'],
       allowedVersions: '<7',
