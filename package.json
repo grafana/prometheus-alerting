@@ -83,7 +83,6 @@
     "@grafana/alerting": "~13.3.0",
     "@grafana/data": "~13.3.0",
     "@grafana/i18n": "~13.3.0",
-    "@grafana/plugin-compat": "~0.7.0",
     "@grafana/plugin-ui": "^0.17.8",
     "@grafana/runtime": "~13.3.0",
     "@grafana/scenes": "^8.22.0",
