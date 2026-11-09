@@ -109,10 +109,34 @@ export const getProductionSwcOptions = async (): Promise<SwcLoaderOptions> => {
   return applySwcOverrides(await grafanaConfig(env), env);
 };
 
+// The same settings also decide what a build prints, and with these turned on that goes from a
+// few lines to around 300 (and again on every rebuild in `pnpm dev`). So they're only turned on
+// when the build was asked to write a stats file.
+const writesStatsFile = process.argv.includes('--json');
+
 const config = async (env: Env): Promise<Configuration> => {
   const baseConfig = await grafanaConfig(env);
   applySwcOverrides(baseConfig, env);
-  return baseConfig;
+
+  if (!writesStatsFile) {
+    return baseConfig;
+  }
+
+  return {
+    ...baseConfig,
+    // The bundle-size workflow (grafana/plugin-actions/bundle-size) runs `pnpm build --json <file>`
+    // and compares asset, entrypoint and module sizes against main. When a config sets no `stats`,
+    // the rspack CLI falls back to its errors-and-warnings preset, and `--json` writes with the
+    // same settings, so the file has none of those sizes and the action fails with "Missing assets
+    // property". These are the fields the action's README asks for.
+    stats: {
+      assets: true,
+      chunks: true,
+      chunkModules: true,
+      nestedModules: true,
+      entrypoints: true,
+    },
+  };
 };
 
 export default config;
