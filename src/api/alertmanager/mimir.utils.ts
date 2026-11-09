@@ -1,6 +1,6 @@
 import { ParsedUserConfiguration, YamlToParsedUserConfiguration } from '@grafana/external-alertmanager/mimir';
 import { alertmanagerApi } from './alertmanager.endpoints';
-import { getDataSourceSrv } from '@grafana/runtime';
+import { getLoadedDataSourceSettings } from '../../utils/dataSourceCatalog';
 import { AlertManagerDataSourceJsonData } from 'types/datasources';
 import retryUntil from 'p-retry';
 import { prettifyError, z, ZodError } from 'zod';
@@ -26,7 +26,7 @@ export function isLazyInitializationError({ status, data }: FetchBaseQueryError)
  * Throws an error if the data source is not using Mimir.
  */
 export function validateMimirDataSource(dataSourceUID: string): void {
-  const dsSettings = getDataSourceSrv().getInstanceSettings(dataSourceUID);
+  const dsSettings = getLoadedDataSourceSettings(dataSourceUID);
   const jsonData = dsSettings?.jsonData as AlertManagerDataSourceJsonData;
   const implementation = jsonData?.implementation ?? 'prometheus';
 

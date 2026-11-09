@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 
 import { DataSourceInstanceSettings } from '@grafana/data';
-import { getDataSourceSrv } from '@grafana/runtime';
 
 import { useLazyDiscoverFeaturesQuery } from '../../../../api/rules/featureDiscovery.endpoints';
 import { isSupportedRulesSourceType } from '../../../../api/rules/flavors/registry';
 import { isDataSourceManagingAlerts } from '../../../../utils/datasource';
+import { getDataSourceCatalog } from '../../../../utils/dataSourceCatalog';
 
 /**
  * Hook to get all data sources that support the Ruler API
@@ -27,7 +27,7 @@ export function useRulesSourcesWithRuler(): {
       // sources with "Manage alerts via Alerting UI" off are skipped here rather than probed:
       // feature discovery is a request per data source, and on a large install most of them are
       // ones an admin already said to leave alone.
-      const allDataSources = getDataSourceSrv().getList();
+      const allDataSources = getDataSourceCatalog().list;
       const rulesSources = allDataSources
         .filter((ds) => isSupportedRulesSourceType(ds.type))
         .filter(isDataSourceManagingAlerts);

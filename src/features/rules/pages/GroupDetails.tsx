@@ -4,7 +4,8 @@ import { useParams } from 'react-router-dom';
 import { skipToken } from '@reduxjs/toolkit/query';
 
 import { t } from '@grafana/i18n';
-import { getDataSourceSrv, PluginPage } from '@grafana/runtime';
+import { PluginPage } from '@grafana/runtime';
+import { getLoadedDataSourceSettings } from '../../../utils/dataSourceCatalog';
 import { Alert, LoadingPlaceholder, Stack } from '@grafana/ui';
 
 import { prometheusApi } from '../../../api/rules/prometheus.endpoints';
@@ -34,8 +35,7 @@ type GroupPageRouteParams = {
 function GroupDetails() {
   const { dataSourceUid = '', namespace = '', groupName = '' } = useParams<GroupPageRouteParams>();
 
-  // Get datasource name from the datasource service
-  const dataSourceName = getDataSourceSrv().getInstanceSettings(dataSourceUid)?.name ?? '';
+  const dataSourceName = getLoadedDataSourceSettings(dataSourceUid)?.name ?? '';
 
   // Feature discovery to get datasource capabilities
   const {

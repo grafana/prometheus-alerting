@@ -3,7 +3,6 @@ import { http, HttpResponse } from 'msw';
 import * as yaml from 'js-yaml';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { setDataSourceSrv } from '@grafana/runtime';
 import { CloudRuleIdentifier } from '@grafana/external-rules/identifiers';
 import { hashRulerRule } from '@grafana/external-rules/hashing';
 import { getRuleName } from '@grafana/external-rules/utils';
@@ -11,7 +10,6 @@ import { RulerRuleDTO, RulerRuleGroupDTO } from '@grafana/external-rules/vanilla
 
 import { server } from '../../../../test';
 import { setMockNamespaces } from '../../../../test/handlers/ruler';
-import { createMockDataSourceSrv } from '../../../../test/mocks/grafana-runtime';
 import { createTestWrapper } from '../../../../test/utils/test-wrapper';
 
 import { isSameRuleLocation, useSaveRuleToGroup } from './useSaveRuleToGroup';
@@ -93,7 +91,6 @@ describe('isSameRuleLocation', () => {
 describe('useSaveRuleToGroup', () => {
   beforeEach(() => {
     // The Ruler URL builder resolves the data source type to pick the API base path
-    setDataSourceSrv(createMockDataSourceSrv());
   });
 
   afterEach(() => {

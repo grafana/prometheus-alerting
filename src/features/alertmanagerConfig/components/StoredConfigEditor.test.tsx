@@ -3,7 +3,6 @@ import React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
-import { setDataSourceSrv } from '@grafana/runtime';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { parse as parseYaml } from 'yaml';
 
@@ -13,11 +12,7 @@ import {
   getMimirAlertmanagerRawConfig,
   setMimirAlertmanagerRawConfig,
 } from '../../../test/handlers/mimir-alertmanager';
-import {
-  createMockDataSourceSrv,
-  setCurrentUserPermissions,
-  setMockGrafanaDataSources,
-} from '../../../test/mocks/grafana-runtime';
+import { setCurrentUserPermissions, setMockGrafanaDataSources } from '../../../test/mocks/grafana-runtime';
 import { server } from '../../../test/server';
 import { createTestWrapper } from '../../../test/utils/test-wrapper';
 import { StoredConfigEditor } from './StoredConfigEditor';
@@ -117,7 +112,6 @@ describe('StoredConfigEditor', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     setMockGrafanaDataSources();
-    setDataSourceSrv(createMockDataSourceSrv());
     setCurrentUserPermissions(AlertingPermission.NotificationsWrite);
     setMimirAlertmanagerRawConfig(storedDocument);
   });

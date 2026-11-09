@@ -1,13 +1,10 @@
 import { http, HttpResponse } from 'msw';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { setDataSourceSrv } from '@grafana/runtime';
-
 import { featureDiscoveryApi } from '../../../../api/rules/featureDiscovery.endpoints';
 import { prometheusApi } from '../../../../api/rules/prometheus.endpoints';
 import { createStore } from '../../../../store/store';
 import { server } from '../../../../test';
-import { createMockDataSourceSrv } from '../../../../test/mocks/grafana-runtime';
 
 import { selectIsLoadingRules } from './useIsLoadingRules';
 
@@ -30,9 +27,7 @@ function holdRequests() {
 }
 
 describe('selectIsLoadingRules', () => {
-  beforeEach(() => {
-    setDataSourceSrv(createMockDataSourceSrv());
-  });
+  beforeEach(() => {});
 
   it('is loading while feature discovery runs', async () => {
     const release = holdRequests();

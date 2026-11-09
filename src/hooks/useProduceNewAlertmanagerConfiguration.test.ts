@@ -1,5 +1,4 @@
 import { renderHook, waitFor, act } from '@testing-library/react';
-import { setDataSourceSrv } from '@grafana/runtime';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
 import { http, HttpResponse } from 'msw';
 
@@ -14,11 +13,7 @@ import { addTimeInterval } from '../reducers/alertmanager/timeIntervals';
 import { addRouteAction } from '../reducers/alertmanager/routes';
 import { attachRouteIds } from '../features/routes/utils';
 import { server } from '../test/server';
-import {
-  createMockDataSourceSrv,
-  setCurrentUserPermissions,
-  setMockGrafanaDataSources,
-} from '../test/mocks/grafana-runtime';
+import { setCurrentUserPermissions, setMockGrafanaDataSources } from '../test/mocks/grafana-runtime';
 import { createTestWrapper } from '../test/utils/test-wrapper';
 import { mockAlertmanagerDs, mockMimirAlertmanagerDs } from '../test/fixtures/datasources';
 import {
@@ -33,7 +28,6 @@ import { PermissionDeniedError, UnsupportedOperationError } from '../access-cont
 describe('useProduceNewAlertmanagerConfiguration', () => {
   beforeEach(() => {
     setMockGrafanaDataSources();
-    setDataSourceSrv(createMockDataSourceSrv());
     setCurrentUserPermissions(AlertingPermission.NotificationsWrite);
     vi.clearAllMocks();
   });

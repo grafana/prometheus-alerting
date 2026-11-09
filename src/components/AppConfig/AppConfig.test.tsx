@@ -1,17 +1,18 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { PluginType } from '@grafana/data';
-import { setDataSourceSrv } from '@grafana/runtime';
 import { http, HttpResponse } from 'msw';
 import { vi } from 'vitest';
 
 import AppConfig, { AppConfigProps } from './AppConfig';
 import {
-  createMockDataSourceSrv,
   mockAlertmanagerDs,
+  mockPrometheusDs,
+  setMockDataSourceList,
   setMockGrafanaDataSources,
 } from '../../test/mocks/grafana-runtime';
 import { server } from '../../test/server';
+import { renderWithSuspense } from '../../test/utils/renderWithSuspense';
 import { sharedStore } from '../../store/store';
 import { alertmanagerApi } from '../../api/alertmanager/alertmanager.endpoints';
 
@@ -25,9 +26,6 @@ describe('Components/AppConfig', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    // The status fieldset dispatches an RTK Query request that resolves the data source's
-    // proxy path, which needs a data source service to look up the data source by UID.
-    setDataSourceSrv(createMockDataSourceSrv());
 
     props = {
       plugin: {
@@ -43,22 +41,25 @@ describe('Components/AppConfig', () => {
     } as unknown as AppConfigProps;
   });
 
-  test('renders the Alertmanager selection fieldset', () => {
+  test('renders the Alertmanager selection fieldset', async () => {
     const plugin = { meta: { ...props.plugin.meta, enabled: false } };
 
     // @ts-ignore - We don't need to provide `addConfigPage()` and `setChannelSupport()` for these tests
-    render(<AppConfig plugin={plugin} query={props.query} />);
+    await renderWithSuspense(<AppConfig plugin={plugin} query={props.query} />);
 
-    expect(screen.queryByRole('group', { name: /alertmanager/i })).toBeInTheDocument();
+    // AppConfig waits for the data sources to load before rendering anything else.
+    expect(await screen.findByRole('group', { name: /alertmanager/i })).toBeInTheDocument();
     expect(screen.getByTestId('alertmanager-picker')).toBeInTheDocument();
   });
 
-  test('shows warning when no alertmanager is configured', () => {
+  test('shows warning when no alertmanager is configured', async () => {
+    setMockDataSourceList([mockPrometheusDs]);
+
     // @ts-ignore
-    render(<AppConfig plugin={props.plugin} query={props.query} />);
+    await renderWithSuspense(<AppConfig plugin={props.plugin} query={props.query} />);
 
     // When no alertmanager is selected, should show the warning
-    expect(screen.getByText(/no alertmanager configured/i)).toBeInTheDocument();
+    expect(await screen.findByText(/no alertmanager configured/i)).toBeInTheDocument();
   });
 
   test('shows the HTTP status and data source name when loading the status fails', async () => {
@@ -72,7 +73,7 @@ describe('Components/AppConfig', () => {
     );
 
     // @ts-ignore
-    render(<AppConfig plugin={props.plugin} query={props.query} />);
+    await renderWithSuspense(<AppConfig plugin={props.plugin} query={props.query} />);
 
     expect(await screen.findByText('Error loading Alertmanager status')).toBeInTheDocument();
     expect(screen.getByText(/502/)).toBeInTheDocument();

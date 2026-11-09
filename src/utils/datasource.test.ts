@@ -1,20 +1,12 @@
-import { config, setDataSourceSrv } from '@grafana/runtime';
+import { config } from '@grafana/runtime';
 
 import {
   BuiltInDataSourceInstanceSettingsFactory,
   DataSourceInstanceSettingsFactory,
 } from '../test/fixtures/datasources';
 
+import { setMockDataSourceList } from '../test/mocks/grafana-runtime';
 import { getExternalRulesSources, isDataSourceManagingAlerts } from './datasource';
-
-function setupSrv(list: ReturnType<typeof DataSourceInstanceSettingsFactory.buildList>) {
-  setDataSourceSrv({
-    getList: () => list,
-    getInstanceSettings: (uid: string) => list.find((dataSource) => dataSource.uid === uid) ?? null,
-    get: () => Promise.resolve({} as any),
-    reload: () => Promise.resolve(),
-  } as any);
-}
 
 describe('getExternalRulesSources', () => {
   it('returns prometheus and loki data sources', () => {
@@ -24,7 +16,7 @@ describe('getExternalRulesSources', () => {
       type: 'prometheus',
     });
     const loki = DataSourceInstanceSettingsFactory.build({ uid: 'loki-1', name: 'My Loki', type: 'loki' });
-    setupSrv([prometheus, loki]);
+    setMockDataSourceList([prometheus, loki]);
 
     const result = getExternalRulesSources();
 
@@ -45,7 +37,7 @@ describe('getExternalRulesSources', () => {
       name: 'My Prometheus',
       type: 'prometheus',
     });
-    setupSrv([grafanaBuiltIn, prometheus]);
+    setMockDataSourceList([grafanaBuiltIn, prometheus]);
 
     const result = getExternalRulesSources();
 
@@ -55,7 +47,7 @@ describe('getExternalRulesSources', () => {
 
   it('excludes built-in "-- Mixed --" data source', () => {
     const mixed = BuiltInDataSourceInstanceSettingsFactory.build({ uid: 'mixed', name: '-- Mixed --', type: 'mixed' });
-    setupSrv([mixed]);
+    setMockDataSourceList([mixed]);
 
     const result = getExternalRulesSources();
 
@@ -63,7 +55,7 @@ describe('getExternalRulesSources', () => {
   });
 
   it('returns an empty array when no matching data sources exist', () => {
-    setupSrv([]);
+    setMockDataSourceList([]);
 
     const result = getExternalRulesSources();
 
@@ -82,7 +74,7 @@ describe('getExternalRulesSources', () => {
       type: 'prometheus',
       jsonData: { manageAlerts: false },
     });
-    setupSrv([managed, notManaged]);
+    setMockDataSourceList([managed, notManaged]);
 
     expect(getExternalRulesSources().map((source) => source.name)).toEqual(['Managed']);
   });

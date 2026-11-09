@@ -5,7 +5,6 @@ import { http, HttpResponse } from 'msw';
 import * as yaml from 'js-yaml';
 import { Route, Routes } from 'react-router-dom';
 
-import { setDataSourceSrv } from '@grafana/runtime';
 import { reloadDataSourceInstanceSettings } from '@grafana/runtime/unstable';
 import type { RulerRuleGroupDTO } from '@grafana/external-rules/vanilla';
 
@@ -13,7 +12,7 @@ import { server } from '../../../test';
 import { DataSourceInstanceSettingsFactory } from '../../../test/fixtures/datasources';
 import { AlertingPermission } from '../../../access-control/abilities';
 import { setMockNamespaces } from '../../../test/handlers/ruler';
-import { createMockDataSourceSrv, setCurrentUserPermissions } from '../../../test/mocks/grafana-runtime';
+import { setCurrentUserPermissions } from '../../../test/mocks/grafana-runtime';
 import { createTestWrapper, TestMemoryRouter } from '../../../test/utils/test-wrapper';
 
 import GroupEditPage from './GroupEditPage';
@@ -65,7 +64,6 @@ async function loadDataSource() {
   // tests. Fill it before setting the mock DataSourceSrv: with a srv in place, a reload delegates
   // to `srv.reload()` and the cache stays empty. The Ruler URL builder needs the srv as well.
   await reloadDataSourceInstanceSettings();
-  setDataSourceSrv(createMockDataSourceSrv());
 }
 
 /** Records the group definitions written to the Ruler API while a test runs */

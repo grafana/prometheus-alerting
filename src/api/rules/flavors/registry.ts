@@ -1,9 +1,9 @@
-import { getDataSourceSrv } from '@grafana/runtime';
-import { getDataSourceInstanceSettings } from '@grafana/runtime/unstable';
+import { getDataSourceInstanceSettings } from '@grafana/plugin-compat/datasources';
 import type { FlavorContext, RulesSourceFlavor } from '@grafana/external-rules/ruler';
 
 import { createRulerTransport } from './transport';
 import { vanillaFlavor } from './vanilla';
+import { getLoadedDataSourceSettings } from '../../../utils/dataSourceCatalog';
 
 /**
  * Every rules-source flavor the plugin supports, one entry per Grafana data source type.
@@ -46,13 +46,13 @@ export function isSupportedRulesSourceType(type: string): boolean {
  * to be supported should prefer {@link getFlavorOrThrow}.
  */
 export function getFlavor(dataSourceUid: string): RulesSourceFlavor | undefined {
-  const settings = getDataSourceSrv().getInstanceSettings(dataSourceUid);
+  const settings = getLoadedDataSourceSettings(dataSourceUid);
 
   return settings ? flavors[settings.type] : undefined;
 }
 
 export function getFlavorOrThrow(dataSourceUid: string): RulesSourceFlavor {
-  const settings = getDataSourceSrv().getInstanceSettings(dataSourceUid);
+  const settings = getLoadedDataSourceSettings(dataSourceUid);
 
   if (!settings) {
     throw new Error(`Could not find datasource settings for ${dataSourceUid}`);
@@ -68,14 +68,9 @@ export function getFlavorOrThrow(dataSourceUid: string): RulesSourceFlavor {
 }
 
 /**
- * Async variant of {@link getFlavorOrThrow}. Uses the `@grafana/runtime/unstable` accessor, which
- * populates the instance-settings cache for data sources the frontend has not loaded yet -- use
- * it on the feature-discovery path, which may run before anything else has touched the data
- * source.
- *
- * @todo `getFlavor`/`getFlavorOrThrow` above still use the synchronous `getDataSourceSrv()`, which is
- * deprecated in favor of these async accessors. Once their callers can tolerate a loading state,
- * they should move to this async pattern too and the sync variants can be dropped.
+ * Async variant of {@link getFlavorOrThrow}. Asks Grafana directly instead of reading the data
+ * sources we loaded at startup, so it also works for a data source we didn't load (feature
+ * discovery can be asked about any UID, for example one from the URL).
  */
 export async function resolveFlavorOrThrow(dataSourceUid: string): Promise<RulesSourceFlavor> {
   const settings = await getDataSourceInstanceSettings(dataSourceUid);

@@ -6,16 +6,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ParsedUserConfiguration } from '@grafana/external-alertmanager/mimir';
 import type { Route } from '@grafana/external-alertmanager/vanilla';
-import { setDataSourceSrv } from '@grafana/runtime';
 
 import { AlertingPermission } from '../../../access-control/abilities';
 import { mockMimirAlertmanagerDs } from '../../../test/fixtures/datasources';
 import { setMimirAlertmanagerConfig } from '../../../test/handlers/mimir-alertmanager';
-import {
-  createMockDataSourceSrv,
-  setCurrentUserPermissions,
-  setMockGrafanaDataSources,
-} from '../../../test/mocks/grafana-runtime';
+import { setCurrentUserPermissions, setMockGrafanaDataSources } from '../../../test/mocks/grafana-runtime';
 import { createTestWrapper, TestMemoryRouter } from '../../../test/utils/test-wrapper';
 import { routes as routesNav, timeIntervals as timeIntervalsNav } from '../../../utils/navigation';
 import { attachRouteIds } from '../utils';
@@ -77,7 +72,6 @@ function renderRoutes(path: string) {
 describe('RoutesPage routeId parameter', () => {
   beforeEach(() => {
     setMockGrafanaDataSources();
-    setDataSourceSrv(createMockDataSourceSrv());
     setCurrentUserPermissions(AlertingPermission.NotificationsRead);
     setMimirAlertmanagerConfig(config);
   });

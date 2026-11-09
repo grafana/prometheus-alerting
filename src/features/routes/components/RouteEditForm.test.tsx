@@ -5,11 +5,10 @@ import { vi } from 'vitest';
 
 import type { ParsedUserConfiguration } from '@grafana/external-alertmanager/mimir';
 import type { RouteWithID } from '@grafana/external-alertmanager/vanilla';
-import { setDataSourceSrv } from '@grafana/runtime';
 
 import { mockMimirAlertmanagerDs } from '../../../test/fixtures/datasources';
 import { setMimirAlertmanagerConfig } from '../../../test/handlers/mimir-alertmanager';
-import { createMockDataSourceSrv, setMockGrafanaDataSources } from '../../../test/mocks/grafana-runtime';
+import { setMockGrafanaDataSources } from '../../../test/mocks/grafana-runtime';
 import { createTestWrapper } from '../../../test/utils/test-wrapper';
 import { RouteEditForm } from './RouteEditForm';
 import { type FormAmRoute } from '../types';
@@ -70,7 +69,6 @@ function renderForm(route: RouteWithID, isRoot = false) {
 describe('RouteEditForm matcher fields', () => {
   beforeEach(() => {
     setMockGrafanaDataSources();
-    setDataSourceSrv(createMockDataSourceSrv());
     setMimirAlertmanagerConfig(config);
   });
 
@@ -127,7 +125,6 @@ describe('RouteEditForm matcher fields', () => {
 describe('RouteEditForm timing fields', () => {
   beforeEach(() => {
     setMockGrafanaDataSources();
-    setDataSourceSrv(createMockDataSourceSrv());
     setMimirAlertmanagerConfig(config);
 
     // happy-dom doesn't lay anything out, so every element is 0px and the Combobox's virtualised

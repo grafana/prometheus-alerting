@@ -6,16 +6,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ParsedUserConfiguration } from '@grafana/external-alertmanager/mimir';
 import type { Route, TimeInterval } from '@grafana/external-alertmanager/vanilla';
-import { setDataSourceSrv } from '@grafana/runtime';
 
 import { mockMimirAlertmanagerDs } from '../../../test/fixtures/datasources';
 import { setMimirAlertmanagerConfig } from '../../../test/handlers/mimir-alertmanager';
 import { server } from '../../../test/server';
-import {
-  createMockDataSourceSrv,
-  setCurrentUserPermissions,
-  setMockGrafanaDataSources,
-} from '../../../test/mocks/grafana-runtime';
+import { setCurrentUserPermissions, setMockGrafanaDataSources } from '../../../test/mocks/grafana-runtime';
 import { createTestWrapper, TestMemoryRouter } from '../../../test/utils/test-wrapper';
 import { keyValueRowsUnder } from '../../../test/utils/keyValueList';
 import { AlertingPermission } from '../../../access-control/abilities';
@@ -75,7 +70,6 @@ function renderDrawerView() {
 describe('TimeIntervalDrawerView delete guard', () => {
   beforeEach(() => {
     setMockGrafanaDataSources();
-    setDataSourceSrv(createMockDataSourceSrv());
     // The Remove button only renders for a user who may change the Alertmanager configuration
     setCurrentUserPermissions(AlertingPermission.NotificationsWrite);
   });

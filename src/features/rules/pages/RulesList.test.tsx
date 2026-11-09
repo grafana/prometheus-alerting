@@ -1,10 +1,9 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import { setDataSourceSrv } from '@grafana/runtime';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import RulesPage from './RulesList';
-import { createMockDataSourceSrv } from '../../../test/mocks/grafana-runtime';
+import { setMockDataSourceList } from '../../../test/mocks/grafana-runtime';
 import { createTestWrapper, TestMemoryRouter } from '../../../test/utils/test-wrapper';
 
 vi.mock('@grafana/runtime', async () => ({
@@ -21,12 +20,6 @@ vi.mock('../list/FilterView', () => ({
   FilterView: () => <div data-testid="filter-view" />,
 }));
 
-/** A data source service with no data sources at all, Prometheus-compatible or otherwise. */
-function createEmptyDataSourceSrv() {
-  const srv = createMockDataSourceSrv();
-  return { ...srv, getList: () => [], getInstanceSettings: () => undefined };
-}
-
 function renderRulesPage(path = '/rules') {
   const Wrapper = createTestWrapper();
   return render(
@@ -39,12 +32,11 @@ function renderRulesPage(path = '/rules') {
 }
 
 describe('RulesPage', () => {
-  beforeEach(() => {
-    setDataSourceSrv(createMockDataSourceSrv());
-  });
+  beforeEach(() => {});
 
   it('shows an empty state when no rules data sources are configured', () => {
-    setDataSourceSrv(createEmptyDataSourceSrv() as never);
+    // No data sources at all, Prometheus-compatible or otherwise.
+    setMockDataSourceList([]);
 
     renderRulesPage();
 
@@ -54,7 +46,8 @@ describe('RulesPage', () => {
   });
 
   it('shows the empty state instead of the filter view when filters are active', () => {
-    setDataSourceSrv(createEmptyDataSourceSrv() as never);
+    // No data sources at all, Prometheus-compatible or otherwise.
+    setMockDataSourceList([]);
 
     renderRulesPage('/rules?search=namespace:my-namespace');
 

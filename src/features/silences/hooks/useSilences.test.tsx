@@ -1,17 +1,11 @@
 import { act, renderHook } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 
-import { setDataSourceSrv } from '@grafana/runtime';
-
 import { AlertingPermission } from '../../../access-control/abilities';
 import { PermissionDeniedError } from '../../../access-control/errors';
 import { server } from '../../../test';
 import { mockMimirAlertmanagerDs } from '../../../test/fixtures/datasources';
-import {
-  createMockDataSourceSrv,
-  setCurrentUserPermissions,
-  setMockGrafanaDataSources,
-} from '../../../test/mocks/grafana-runtime';
+import { setCurrentUserPermissions, setMockGrafanaDataSources } from '../../../test/mocks/grafana-runtime';
 import { createTestWrapper } from '../../../test/utils/test-wrapper';
 import { useCreateSilence, useDeleteSilence } from './useSilences';
 
@@ -49,7 +43,6 @@ describe('silence id path safety', () => {
 
   it('keeps a hostile silence id inside the datasource proxy', async () => {
     setMockGrafanaDataSources();
-    setDataSourceSrv(createMockDataSourceSrv());
     setCurrentUserPermissions(AlertingPermission.InstancesWrite); // unlike the cases above
 
     const requested: string[] = [];
