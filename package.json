@@ -55,7 +55,7 @@
     "eslint-webpack-plugin": "6.0.0",
     "fishery": "2.4.0",
     "fork-ts-checker-webpack-plugin": "9.1.0",
-    "glob": "13.0.6",
+    "glob": "14.0.2",
     "happy-dom": "21.0.4",
     "i18next-cli": "1.81.0",
     "imports-loader": "5.0.0",
