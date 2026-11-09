@@ -85,9 +85,8 @@ const applyReactDevRuntimeException = (options: SwcLoaderOptions) => {
 //   build cache on disk, so there's nothing that could go stale;
 // - it externalized `react/jsx-runtime` and `react/jsx-dev-runtime`, which the base config's
 //   externals list (`.config/bundler/externals.ts`) now does itself.
-const config = async (env: Env): Promise<Configuration> => {
-  const baseConfig = await grafanaConfig(env);
-  const swcLoaderOptions = getSwcLoaderOptions(baseConfig);
+const applySwcOverrides = (config: Configuration, env: Env): SwcLoaderOptions => {
+  const swcLoaderOptions = getSwcLoaderOptions(config);
 
   applyBrowserslistTarget(swcLoaderOptions);
 
@@ -95,6 +94,24 @@ const config = async (env: Env): Promise<Configuration> => {
     applyReactDevRuntimeException(swcLoaderOptions);
   }
 
+  return swcLoaderOptions;
+};
+
+/**
+ * The swc options the production bundle compiles the plugin's own code with, overrides included.
+ *
+ * `vitest.config.ts` compiles the tests with these, so the code under test goes through exactly
+ * the same transforms as the code we ship. Reading them from here instead of copying them means
+ * a create-plugin update that changes the scaffold's options changes the tests along with it.
+ */
+export const getProductionSwcOptions = async (): Promise<SwcLoaderOptions> => {
+  const env = { production: true } satisfies Env;
+  return applySwcOverrides(await grafanaConfig(env), env);
+};
+
+const config = async (env: Env): Promise<Configuration> => {
+  const baseConfig = await grafanaConfig(env);
+  applySwcOverrides(baseConfig, env);
   return baseConfig;
 };
 

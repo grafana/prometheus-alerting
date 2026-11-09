@@ -1,14 +1,12 @@
-import fs from 'fs';
-import path from 'path';
 import * as swc from '@swc/core';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
-const BROWSERSLIST_FILE = path.resolve(process.cwd(), '.browserslistrc');
+import { getProductionSwcOptions } from './rspack.config.ts';
 
 /**
- * Compile test code with swc and the same browser list the plugin bundle is built with, instead
- * of letting Vite hand it to esbuild.
+ * Compile test code with the exact swc options the production bundle uses, instead of letting
+ * Vite hand it to esbuild.
  *
  * The reason is that swc and esbuild don't compile down to older browsers the same way, so a test
  * that passes can still be broken once it's bundled. Named capture groups in a regex are the
@@ -17,24 +15,24 @@ const BROWSERSLIST_FILE = path.resolve(process.cwd(), '.browserslistrc');
  * for that code already existed and passed the whole time. Running them through swc means a bug
  * like that fails a test instead of only showing up in a build.
  *
- * These options mirror the builtin:swc-loader options in the scaffolded rspack config, with the same
- * browser-list-derived target the override in `rspack.config.ts` sets up — keep them in step.
+ * The options come from `rspack.config.ts` rather than being written out here, so the tests get
+ * the same browser-list target, JSX output and helpers as the bundle, and keep getting them when
+ * the scaffold changes. The swc version is the one difference left: rspack has its own copy built
+ * in, and the tests use `@swc/core`.
  *
- * To check this is actually doing something, temporarily put `chrome 60` in `.browserslistrc`:
- * the duration tests in `src/utils/time.utils.test.ts` should start failing.
+ * To check this is actually doing something, temporarily put `chrome 60` in `.browserslistrc` and
+ * compile `packages/rules/src/utils/duration.ts` with these options: the output should switch to
+ * swc's `_wrap_reg_exp` helper for the named capture groups. (The tests themselves still pass when
+ * you do this. The swc version we use now emulates those groups correctly, so they no longer
+ * show the #216 bug.)
  *
  * It has to replace Vite's own transform rather than run after it (hence `enforce: 'pre'` and no
  * `@vitejs/plugin-react`). Compiling twice loses track of which line came from where, which
  * quietly throws off the coverage numbers.
  */
-const swcBuildTarget = (): Plugin => {
-  if (!fs.existsSync(BROWSERSLIST_FILE)) {
-    throw new Error(
-      `Expected a browser list at ${BROWSERSLIST_FILE}, but it isn't there. ` +
-        'Without it swc would compile the tests against its own default browser list instead of ' +
-        'the browsers Grafana supports. Run the tests from the repository root.'
-    );
-  }
+const swcBuildTarget = async (): Promise<Plugin> => {
+  // `rspackExperiments` and `detectSyntax` are rspack's own additions; `@swc/core` doesn't know them.
+  const { jsc, env } = await getProductionSwcOptions();
 
   return {
     name: 'swc-build-target',
@@ -44,17 +42,7 @@ const swcBuildTarget = (): Plugin => {
         return null;
       }
 
-      const output = swc.transformSync(code, {
-        filename: id,
-        sourceMaps: true,
-        jsc: {
-          parser: { syntax: 'typescript', tsx: true, decorators: false, dynamicImport: true },
-          // Matches the React 18 runtime exception in rspack.config.ts.
-          transform: { react: { runtime: 'automatic', development: false } },
-        },
-        // No `targets` here on purpose — that's what makes swc read `.browserslistrc` itself.
-        env: { path: process.cwd() },
-      });
+      const output = swc.transformSync(code, { filename: id, sourceMaps: true, jsc, env });
 
       return { code: output.code, map: output.map ? JSON.parse(output.map) : null };
     },
