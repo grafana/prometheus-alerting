@@ -1,4 +1,4 @@
-import { getDataSourceInstanceSettings } from '@grafana/plugin-compat/datasources';
+import { getDataSourceInstanceSettings } from '@grafana/runtime/unstable';
 import type { FlavorContext, RulesSourceFlavor } from '@grafana/external-rules/ruler';
 
 import { createRulerTransport } from './transport';

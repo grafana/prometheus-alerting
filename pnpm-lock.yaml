@@ -196,9 +196,6 @@ importers:
       '@grafana/i18n':
         specifier: ~13.2.5
         version: 13.2.5(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(typescript@6.0.3)
-      '@grafana/plugin-compat':
-        specifier: ~0.7.0
-        version: 0.7.0(@grafana/data@13.2.5(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(js-cookie@3.0.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(typescript@6.0.3))(@grafana/runtime@13.2.5(@babel/runtime@8.0.7)(@codemirror/lint@6.9.7)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(js-cookie@3.0.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(typescript@6.0.3))(@grafana/schema@13.2.5)(react@19.3.1)
       '@grafana/plugin-ui':
         specifier: ^0.17.8
         version: 0.17.9(71ed9e3b79a3eaf4581b2e4e4e8a3bab)
@@ -815,14 +812,6 @@ packages:
     resolution: {integrity: sha512-Dym2ZkFWJmV/rn7YjUImnIPchY0oLywGWWRCEFLsW7PfX0jaOKhWfJvWEVP29x8KyFkM8EyVhorDzNAFyUMljA==}
     peerDependencies:
       react: '>=19'
-
-  '@grafana/plugin-compat@0.7.0':
-    resolution: {integrity: sha512-j6Gmzg56AT3+AuVAGB2GmueQmARJyQjvtMOI6P3fg87I8rEsvgoHaLpeWcoNeiwwONUP2QA2DlLTUrkzJKs4ug==}
-    peerDependencies:
-      '@grafana/data': '>=12.0.0'
-      '@grafana/runtime': '>=12.0.0'
-      '@grafana/schema': '>=12.0.0'
-      react: '>=18'
 
   '@grafana/plugin-e2e@3.15.4':
     resolution: {integrity: sha512-NC/AA3lajw6OLvi26TMSOkkaOl8uP+Ax5eiRmraZdUbaDKF0FLxBwuKz2qgYCbK7PrWuDoIHrBJ3n1VMGmyjMw==}
@@ -5870,13 +5859,6 @@ snapshots:
       - react-native
       - supports-color
       - typescript
-
-  '@grafana/plugin-compat@0.7.0(@grafana/data@13.2.5(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(js-cookie@3.0.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(typescript@6.0.3))(@grafana/runtime@13.2.5(@babel/runtime@8.0.7)(@codemirror/lint@6.9.7)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(js-cookie@3.0.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(typescript@6.0.3))(@grafana/schema@13.2.5)(react@19.3.1)':
-    dependencies:
-      '@grafana/data': 13.2.5(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(js-cookie@3.0.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(typescript@6.0.3)
-      '@grafana/runtime': 13.2.5(@babel/runtime@8.0.7)(@codemirror/lint@6.9.7)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(js-cookie@3.0.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(typescript@6.0.3)
-      '@grafana/schema': 13.2.5
-      react: 19.3.1
 
   '@grafana/plugin-e2e@3.15.4(@playwright/test@1.64.1)':
     dependencies:
