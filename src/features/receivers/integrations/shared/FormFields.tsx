@@ -112,7 +112,7 @@ export function createFormFields<Values extends FieldValues>() {
     label: string;
     description?: string;
     required?: boolean;
-    children: (field: ControllerRenderProps<Values, Name>) => React.ReactElement;
+    children: (field: ControllerRenderProps<Values, Name>) => React.ReactElement<Record<string, unknown>>;
   }) {
     const { control } = useFormContext<Values>();
     const { field } = useController<Values, Name>({ name, control });

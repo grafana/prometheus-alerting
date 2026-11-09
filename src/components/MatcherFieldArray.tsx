@@ -9,7 +9,8 @@ import { matcherOperators, type MatcherOperator } from '@grafana/external-alertm
 interface MatcherFieldRow {
   id: string;
   labelInput: UseFormRegisterReturn;
-  operatorControl: ReactElement;
+  // Rendered inside a <Field>, which wants an element whose props it can read.
+  operatorControl: ReactElement<Record<string, unknown>>;
   valueInput: UseFormRegisterReturn;
   labelError?: string;
   valueError?: string;

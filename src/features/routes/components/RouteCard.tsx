@@ -540,15 +540,17 @@ export const TimingOptionsMeta = ({ groupWait, groupInterval, repeatInterval }: 
 
 const getStyles = (theme: GrafanaTheme2) => ({
   matcher: (label: string) => {
-    const { color, borderColor } = getTagColorsFromName(label);
+    // Since Grafana 13.2 this returns a background and a matching text colour (it used to be a
+    // background and a darker border, with white text).
+    const { background, text } = getTagColorsFromName(label, theme);
 
     return {
       wrapper: css({
-        color: '#fff',
-        background: color,
+        color: text,
+        background,
         padding: `${theme.spacing(0.33)} ${theme.spacing(0.66)}`,
         fontSize: theme.typography.bodySmall.fontSize,
-        border: `solid 1px ${borderColor}`,
+        border: `solid 1px ${background}`,
         borderRadius: theme.shape.radius.default,
       }),
     };
