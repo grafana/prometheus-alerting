@@ -2,19 +2,14 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { setDataSourceSrv } from '@grafana/runtime';
-
 import { mockMimirDs } from '../../../../test/fixtures/datasources';
-import { createMockDataSourceSrv } from '../../../../test/mocks/grafana-runtime';
 
 import { DataSourceSection } from './DataSourceSection';
 
 const PROMETHEUS_PLUGIN_LOGO = 'public/app/plugins/datasource/prometheus/img/prometheus_logo.svg';
 
 describe('DataSourceSection icon', () => {
-  beforeEach(() => {
-    setDataSourceSrv(createMockDataSourceSrv());
-  });
+  beforeEach(() => {});
 
   /**
    * The application normally comes from feature discovery, so a data source whose discovery failed

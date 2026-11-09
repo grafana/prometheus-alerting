@@ -23,7 +23,7 @@ import {
   PostSilencesApiResponse,
   PostSilencesApiResponseSchema,
 } from '@grafana/external-alertmanager/vanilla';
-import { getDataSourceSrv } from '@grafana/runtime';
+import { getLoadedDataSourceSettings } from '../../utils/dataSourceCatalog';
 import { AlertManagerDataSourceJsonData } from 'types/datasources';
 import { buildDatasourceProxyPath } from '../utils/proxyPath';
 import {
@@ -40,7 +40,7 @@ import {
  * treat their traversal sequences as path separators again, defeating the encoding.
  */
 function createAlertmanagerPath(dataSourceUID: string, staticPath: `/${string}`, ...dynamicSegments: string[]) {
-  const dsSettings = getDataSourceSrv().getInstanceSettings(dataSourceUID);
+  const dsSettings = getLoadedDataSourceSettings(dataSourceUID);
   const jsonData = dsSettings?.jsonData as AlertManagerDataSourceJsonData;
   const implementation = jsonData?.implementation ?? 'prometheus';
 

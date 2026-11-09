@@ -1,11 +1,10 @@
 import { renderHook, waitFor, act } from '@testing-library/react';
-import { setDataSourceSrv } from '@grafana/runtime';
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { http, HttpResponse } from 'msw';
 import { YamlToParsedUserConfiguration } from '@grafana/external-alertmanager/mimir';
 
 import { server } from '../../../test/server';
-import { createMockDataSourceSrv, setCurrentUserPermissions } from '../../../test/mocks/grafana-runtime';
+import { setCurrentUserPermissions } from '../../../test/mocks/grafana-runtime';
 import { createTestWrapper } from '../../../test/utils/test-wrapper';
 import { basicConfig, configWithInhibitRules } from '../../../test/fixtures/alertmanager-config';
 import { setVanillaAlertmanagerConfig } from '../../../test/handlers/alertmanager';
@@ -25,7 +24,6 @@ vi.mock('../../../hooks/useAlertmanager', () => ({
 import { useAlertmanager } from '../../../hooks/useAlertmanager';
 
 beforeEach(() => {
-  setDataSourceSrv(createMockDataSourceSrv());
   setCurrentUserPermissions(AlertingPermission.NotificationsWrite);
 });
 

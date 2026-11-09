@@ -1,15 +1,20 @@
 import React, { Suspense } from 'react';
 import { AppRootProps, PluginType } from '@grafana/data';
-import { render, screen, waitFor } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import { vi } from 'vitest';
-
-import { config, setDataSourceSrv } from '@grafana/runtime';
 
 import App from './App';
 import { testIds } from '../testIds';
 import { createTestWrapper, TestMemoryRouter } from '../../test/utils/test-wrapper';
-import { createMockDataSourceSrv, setMockGrafanaDataSources } from '../../test/mocks/grafana-runtime';
+import {
+  mockLokiDs,
+  mockMimirDs,
+  mockPrometheusDs,
+  setMockDataSourceList,
+  setMockGrafanaDataSources,
+} from '../../test/mocks/grafana-runtime';
 import { ROUTES } from '../../constants';
+import { renderWithSuspense } from '../../test/utils/renderWithSuspense';
 
 vi.mock('../AlertmanagerPicker/AlertmanagerPicker', () => ({
   AlertmanagerPicker: () => <div data-testid="alertmanager-picker" />,
@@ -23,7 +28,6 @@ describe('Components/App', () => {
   beforeEach(() => {
     vi.resetAllMocks();
     setMockGrafanaDataSources();
-    setDataSourceSrv(createMockDataSourceSrv());
 
     props = {
       basename: 'a/sample-app',
@@ -42,7 +46,7 @@ describe('Components/App', () => {
 
   function renderApp(initialEntry = '/') {
     const Wrapper = createTestWrapper();
-    return render(
+    return renderWithSuspense(
       <Wrapper>
         <TestMemoryRouter initialEntries={[initialEntry]}>
           <Suspense fallback={null}>
@@ -54,7 +58,7 @@ describe('Components/App', () => {
   }
 
   test('renders the alerts page by default', async () => {
-    renderApp();
+    await renderApp();
 
     // Application is lazy loaded, so we need to wait for the component to render
     await waitFor(
@@ -66,9 +70,9 @@ describe('Components/App', () => {
   });
 
   test('renders an empty state instead of crashing when no Alertmanager is configured', async () => {
-    (config as any).datasources = {};
+    setMockDataSourceList([mockPrometheusDs, mockMimirDs, mockLokiDs]);
 
-    renderApp(`/${ROUTES.Alerts}`);
+    await renderApp(`/${ROUTES.Alerts}`);
 
     await waitFor(() => {
       expect(screen.getByTestId(testIds.noAlertmanager.container)).toBeInTheDocument();
@@ -77,9 +81,9 @@ describe('Components/App', () => {
   });
 
   test('lands on the rules page instead of alerts when only rules data sources are configured', async () => {
-    (config as any).datasources = {};
+    setMockDataSourceList([mockPrometheusDs, mockMimirDs, mockLokiDs]);
 
-    renderApp();
+    await renderApp();
 
     // Landing on alerts would only show the "no Alertmanager" empty state, so we redirect to rules.
     await waitFor(() => {
@@ -89,11 +93,9 @@ describe('Components/App', () => {
   });
 
   test('lands on alerts when neither an Alertmanager nor a rules data source is configured', async () => {
-    (config as any).datasources = {};
-    const dataSourceSrv = createMockDataSourceSrv();
-    setDataSourceSrv({ ...dataSourceSrv, getList: () => [] } as never);
+    setMockDataSourceList([]);
 
-    renderApp();
+    await renderApp();
 
     // Redirecting to rules would only show a second empty state – the Alertmanager page explains more.
     await waitFor(() => {

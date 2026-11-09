@@ -1,8 +1,9 @@
 import { DataSourceInstanceSettings } from '@grafana/data';
-import { config, getDataSourceSrv } from '@grafana/runtime';
+import { config } from '@grafana/runtime';
 
-import { supportedRulesSourceTypes } from '../api/rules/flavors/registry';
+import { isSupportedRulesSourceType } from '../api/rules/flavors/registry';
 import { DataSourceRulesSourceIdentifier } from '../types/datasources';
+import { getDataSourceCatalog } from './dataSourceCatalog';
 
 /**
  * Whether this data source's alert rules belong in the alerting UI at all.
@@ -22,9 +23,8 @@ export function isDataSourceManagingAlerts(dataSource: DataSourceInstanceSetting
  * an admin has taken out of the alerting UI — see {@link isDataSourceManagingAlerts}.
  */
 export function getExternalRulesSources(): DataSourceRulesSourceIdentifier[] {
-  const dataSources = getDataSourceSrv().getList({ type: supportedRulesSourceTypes });
-
-  return dataSources
+  return getDataSourceCatalog()
+    .list.filter((ds) => isSupportedRulesSourceType(ds.type))
     .filter((ds) => !ds.meta?.builtIn)
     .filter(isDataSourceManagingAlerts)
     .map((ds) => ({

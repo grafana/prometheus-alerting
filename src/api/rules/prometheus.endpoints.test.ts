@@ -2,10 +2,7 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { http, HttpResponse, JsonBodyType } from 'msw';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { setDataSourceSrv } from '@grafana/runtime';
-
 import { server } from '../../test';
-import { createMockDataSourceSrv } from '../../test/mocks/grafana-runtime';
 import { createTestWrapper } from '../../test/utils/test-wrapper';
 
 import { prometheusApi } from './prometheus.endpoints';
@@ -29,7 +26,6 @@ function renderGetGroups() {
 describe('getGroups', () => {
   beforeEach(() => {
     // The Prometheus URL builder resolves the data source type to pick the API base path
-    setDataSourceSrv(createMockDataSourceSrv());
   });
 
   it('fails the request when the response is not a Prometheus rules API response', async () => {

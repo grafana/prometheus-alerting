@@ -2,7 +2,7 @@ import React from 'react';
 import { css } from '@emotion/css';
 import { GrafanaTheme2 } from '@grafana/data';
 import { useStyles2, LinkButton, Stack, Text } from '@grafana/ui';
-import { useDataSourceInstanceSettings } from '@grafana/runtime/unstable';
+import { getLoadedDataSourceSettings } from '../../../../utils/dataSourceCatalog';
 import { RawQuery } from '@grafana/plugin-ui';
 import { Trans } from '@grafana/i18n';
 import { promqlGrammar, lokiGrammar } from '../../utils/prismGrammars';
@@ -17,7 +17,7 @@ interface Props {
 export function QueryTab({ query, dataSourceUid }: Props) {
   const styles = useStyles2(getStyles);
 
-  const { settings: dsSettings } = useDataSourceInstanceSettings(dataSourceUid);
+  const dsSettings = getLoadedDataSourceSettings(dataSourceUid);
 
   const dataSourceType = dsSettings?.type ?? 'prometheus';
 

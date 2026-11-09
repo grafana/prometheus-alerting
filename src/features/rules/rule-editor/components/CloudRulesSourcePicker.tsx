@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 
 import { DataSourceInstanceSettings } from '@grafana/data';
 import { t } from '@grafana/i18n';
-import { getDataSourceSrv } from '@grafana/runtime';
+import { getLoadedDataSourceSettings } from '../../../../utils/dataSourceCatalog';
 import { Combobox, type ComboboxOption } from '@grafana/ui';
 
 import { useRulesSourcesWithRuler } from '../hooks/useRulesSourcesWithRuler';
@@ -31,7 +31,7 @@ export function CloudRulesSourcePicker({ value, disabled, onChange }: Props) {
 
   const handleChange = (option: ComboboxOption<string> | null) => {
     if (option?.value) {
-      const ds = getDataSourceSrv().getInstanceSettings(option.value);
+      const ds = getLoadedDataSourceSettings(option.value);
       if (ds) {
         onChange(ds);
       }

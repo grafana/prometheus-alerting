@@ -1,13 +1,11 @@
 import React from 'react';
 
-import { setDataSourceSrv } from '@grafana/runtime';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { beforeEach, vi } from 'vitest';
 
 import { server } from '../../../test';
-import { createMockDataSourceSrv } from '../../../test/mocks/grafana-runtime';
 import { createTestWrapper, TestMemoryRouter } from '../../../test/utils/test-wrapper';
 import { FRONTED_GROUPED_PAGE_SIZE } from '../../../utils/paginationLimits';
 
@@ -95,7 +93,6 @@ function renderLoader(rulerApiEnabled: boolean, application: 'mimir' | 'promethe
 
 describe('PaginatedDataSourceLoader namespace YAML action', () => {
   beforeEach(() => {
-    setDataSourceSrv(createMockDataSourceSrv());
     useRulesResponse();
   });
 
@@ -152,7 +149,6 @@ describe('PaginatedDataSourceLoader with a data source that has no rules', () =>
 
   beforeEach(() => {
     rulesRequest.mockClear();
-    setDataSourceSrv(createMockDataSourceSrv());
     server.use(
       http.get(`/api/datasources/proxy/uid/${dataSourceUid}/api/v1/rules`, () => {
         rulesRequest();
@@ -179,7 +175,6 @@ describe('PaginatedDataSourceLoader with groups that do not match the filter', (
 
   beforeEach(() => {
     rulesRequest.mockClear();
-    setDataSourceSrv(createMockDataSourceSrv());
     server.use(
       http.get(`/api/datasources/proxy/uid/${dataSourceUid}/api/v1/rules`, () => {
         rulesRequest();
@@ -201,7 +196,6 @@ describe('PaginatedDataSourceLoader with groups that do not match the filter', (
 
 describe('PaginatedDataSourceLoader with a later page that fails', () => {
   beforeEach(() => {
-    setDataSourceSrv(createMockDataSourceSrv());
     server.use(
       http.get(`/api/datasources/proxy/uid/${dataSourceUid}/api/v1/rules`, ({ request }) => {
         if (new URL(request.url).searchParams.has('group_next_token')) {

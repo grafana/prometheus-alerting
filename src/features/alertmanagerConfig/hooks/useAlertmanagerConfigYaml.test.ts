@@ -1,5 +1,4 @@
 import { renderHook, waitFor } from '@testing-library/react';
-import { setDataSourceSrv } from '@grafana/runtime';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { parse as parseYaml } from 'yaml';
 
@@ -10,11 +9,7 @@ import {
   getMimirAlertmanagerRawConfig,
   setMimirAlertmanagerRawConfig,
 } from '../../../test/handlers/mimir-alertmanager';
-import {
-  createMockDataSourceSrv,
-  setCurrentUserPermissions,
-  setMockGrafanaDataSources,
-} from '../../../test/mocks/grafana-runtime';
+import { setCurrentUserPermissions, setMockGrafanaDataSources } from '../../../test/mocks/grafana-runtime';
 import { createTestWrapper } from '../../../test/utils/test-wrapper';
 import { useAlertmanagerConfigYaml, useUpdateAlertmanagerConfigYaml } from './useAlertmanagerConfigYaml';
 
@@ -39,7 +34,6 @@ receivers:
 describe('useAlertmanagerConfigYaml', () => {
   beforeEach(() => {
     setMockGrafanaDataSources();
-    setDataSourceSrv(createMockDataSourceSrv());
     setCurrentUserPermissions(AlertingPermission.NotificationsWrite);
   });
 
@@ -57,7 +51,6 @@ describe('useAlertmanagerConfigYaml', () => {
 describe('useUpdateAlertmanagerConfigYaml', () => {
   beforeEach(() => {
     setMockGrafanaDataSources();
-    setDataSourceSrv(createMockDataSourceSrv());
     setCurrentUserPermissions(AlertingPermission.NotificationsWrite);
     setMimirAlertmanagerRawConfig(storedDocument);
   });

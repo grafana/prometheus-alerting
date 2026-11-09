@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { getDataSourceSrv } from '@grafana/runtime';
+import { getLoadedDataSourceSettings } from '../../../../utils/dataSourceCatalog';
 import { Icon } from '@grafana/ui';
 import type { RulesSourceApplication } from '@grafana/external-rules/ruler';
 import lokiIconSvg from '../../../../img/loki_icon.svg';
@@ -34,7 +34,7 @@ export const DataSourceIcon = ({ application, dataSourceUid, size = 16 }: DataSo
   // Application-keyed logos above are more specific than the plugin's own -- a Mimir data source
   // registers as `prometheus` and would otherwise show the Prometheus logo. Only fall back once
   // those are exhausted.
-  const settings = dataSourceUid ? getDataSourceSrv().getInstanceSettings(dataSourceUid) : undefined;
+  const settings = dataSourceUid ? getLoadedDataSourceSettings(dataSourceUid) : undefined;
   const pluginLogo = settings?.meta.info.logos.small;
 
   if (pluginLogo) {

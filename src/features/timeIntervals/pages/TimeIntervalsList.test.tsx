@@ -5,16 +5,11 @@ import userEvent from '@testing-library/user-event';
 
 import type { ParsedUserConfiguration } from '@grafana/external-alertmanager/mimir';
 import type { Route } from '@grafana/external-alertmanager/vanilla';
-import { setDataSourceSrv } from '@grafana/runtime';
 
 import { AlertingPermission } from '../../../access-control/abilities';
 import { mockMimirAlertmanagerDs } from '../../../test/fixtures/datasources';
 import { setMimirAlertmanagerConfig } from '../../../test/handlers/mimir-alertmanager';
-import {
-  createMockDataSourceSrv,
-  setCurrentUserPermissions,
-  setMockGrafanaDataSources,
-} from '../../../test/mocks/grafana-runtime';
+import { setCurrentUserPermissions, setMockGrafanaDataSources } from '../../../test/mocks/grafana-runtime';
 import { createTestWrapper, TestMemoryRouter } from '../../../test/utils/test-wrapper';
 import { timeIntervals as timeIntervalsNav } from '../../../utils/navigation';
 import TimeIntervalsPage from './TimeIntervalsList';
@@ -58,7 +53,6 @@ function renderPage(route: Route = { receiver: 'default' }, path = '/') {
 describe('TimeIntervalsPage', () => {
   beforeEach(() => {
     setMockGrafanaDataSources();
-    setDataSourceSrv(createMockDataSourceSrv());
     setCurrentUserPermissions(AlertingPermission.NotificationsWrite);
   });
 
