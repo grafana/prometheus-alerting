@@ -1,6 +1,8 @@
+import { type Route } from '@grafana/external-alertmanager/vanilla';
 import { produce } from 'immer';
 
-import { type Route } from '@grafana/external-alertmanager/vanilla';
+// Changing a time interval means changing the routes that refer to it too. Only Mimir lets us
+// write the Alertmanager configuration, so these live here rather than with the vanilla helpers.
 
 /**
  * Recursively removes a time interval from a route and all its child routes.

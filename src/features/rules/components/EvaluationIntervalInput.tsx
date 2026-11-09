@@ -1,9 +1,8 @@
 import { css } from '@emotion/css';
 import React from 'react';
 
-import { GrafanaTheme2 } from '@grafana/data';
 import { t } from '@grafana/i18n';
-import { Button, Input, Stack, useStyles2 } from '@grafana/ui';
+import { Input, RadioButtonGroup, Stack, useStyles2 } from '@grafana/ui';
 
 import { safeParsePrometheusDuration } from '../../../utils/time.utils';
 
@@ -15,6 +14,7 @@ interface EvaluationIntervalInputProps {
 
 // Common evaluation intervals for quick selection
 const QUICK_INTERVALS = ['10s', '30s', '1m', '5m', '10m', '15m'];
+const QUICK_INTERVAL_OPTIONS = QUICK_INTERVALS.map((interval) => ({ label: interval, value: interval }));
 
 export function validateInterval(interval: string): string | undefined {
   const intervalMs = safeParsePrometheusDuration(interval);
@@ -39,36 +39,26 @@ export function EvaluationIntervalInput({ value, onChange, onBlur }: EvaluationI
         placeholder={t('alerting.evaluation-interval.placeholder', 'e.g. 1m, 30s, 5m')}
         className={styles.input}
       />
-      <Stack direction="row" gap={0.5} wrap="wrap">
-        {QUICK_INTERVALS.map((interval) => (
-          <Button
-            key={interval}
-            type="button"
-            variant="secondary"
-            size="sm"
-            onClick={() => {
-              onChange(interval);
-              onBlur?.();
-            }}
-            className={value === interval ? styles.selectedButton : undefined}
-          >
-            {interval}
-          </Button>
-        ))}
-      </Stack>
+      <RadioButtonGroup
+        aria-label={t('alerting.group-edit.interval-label', 'Evaluation interval')}
+        className={styles.radioGroup}
+        options={QUICK_INTERVAL_OPTIONS}
+        value={value}
+        size="sm"
+        onChange={(interval) => {
+          onChange(interval);
+          onBlur?.();
+        }}
+      />
     </Stack>
   );
 }
 
-const getStyles = (theme: GrafanaTheme2) => ({
+const getStyles = () => ({
   input: css({
     maxWidth: '200px',
   }),
-  selectedButton: css({
-    backgroundColor: theme.colors.primary.main,
-    color: theme.colors.primary.contrastText,
-    '&:hover': {
-      backgroundColor: theme.colors.primary.shade,
-    },
+  radioGroup: css({
+    alignSelf: 'flex-start',
   }),
 });

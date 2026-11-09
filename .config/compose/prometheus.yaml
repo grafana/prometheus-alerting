@@ -1,0 +1,15 @@
+# Vanilla Prometheus, used as the read-only "Test Prometheus" data source.
+services:
+  prometheus:
+    image: quay.io/prometheus/prometheus:v3.15.0@sha256:efd719c99d83b060d9daefdcf00360461adf279f45ef5391f8d111892118753e
+    container_name: prometheus-test
+    ports:
+      - '9090:9090'
+    volumes:
+      - ../../test-data/prometheus:/etc/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/usr/share/prometheus/console_libraries'
+      - '--web.console.templates=/usr/share/prometheus/consoles'
+      - '--web.enable-lifecycle'

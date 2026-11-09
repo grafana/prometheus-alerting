@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import type { Route } from '@grafana/external-alertmanager/vanilla';
-import { removeTimeIntervalFromRoute, renameTimeInterval } from './muteTimings.utils';
+import { type Route } from '@grafana/external-alertmanager/vanilla';
+import { removeTimeIntervalFromRoute, renameTimeInterval } from './timeIntervals.utils';
 
 const baseRoute: Route = {
   receiver: 'default',

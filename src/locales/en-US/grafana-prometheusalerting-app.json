@@ -13,7 +13,8 @@
       "placeholder-key": "Annotation key",
       "placeholder-url": "https://",
       "placeholder-value": "Annotation value",
-      "remove-annotation": "Remove annotation"
+      "remove-annotation": "Remove annotation",
+      "remove-annotation-named": "Remove annotation {{key}}"
     },
     "clipboard": {
       "error": "Failed to copy to clipboard",
@@ -56,7 +57,7 @@
       "delete": "Delete",
       "deleting": "Deleting...",
       "error-title": "Delete failed",
-      "message": "Are you sure you want to delete rule <1>{{ ruleName }}</1> from group <4>{{ groupName }}</4> in namespace <6>{{ namespace }}</6>?",
+      "message": "Are you sure you want to delete rule <strong>{{ ruleName }}</strong> from group <strong>{{ groupName }}</strong> in namespace <strong>{{ namespace }}</strong>?",
       "permission-denied": "You do not have permission to delete rules.",
       "success": "Rule deleted successfully",
       "title": "Delete rule",
@@ -71,7 +72,6 @@
       "rule-name": "Rule name"
     },
     "evaluation-interval": {
-      "exceeds-pending": "Interval ({{interval}}) exceeds the pending period ({{for}}) of some rules. This may cause alerts to fire immediately.",
       "invalid-format": "Invalid duration format. Use formats like 1m, 30s, 1h.",
       "placeholder": "e.g. 1m, 30s, 5m"
     },
@@ -161,6 +161,7 @@
       "placeholder-key": "Label key",
       "placeholder-value": "Label value",
       "remove-label": "Remove label",
+      "remove-label-named": "Remove label {{key}}",
       "remove-label-numbered": "Remove label {{number}}",
       "title": "Edit labels"
     },
@@ -186,15 +187,6 @@
       "view-aria-label": "View YAML for namespace {{namespace}}"
     },
     "query-preview": {
-      "error-title": "Query failed",
-      "loading": "Running query...",
-      "next-page": "Next page",
-      "no-data": "No data",
-      "page-counter": "{{start}} - {{end}} of {{total}}",
-      "previous-page": "Previous page",
-      "result-summary": "({{resultType}}, {{count}} results)",
-      "run-query": "Run query",
-      "series-label": "Series {{index}}",
       "title": "Query Preview"
     },
     "route": {
@@ -308,6 +300,9 @@
       }
     },
     "rule-list": {
+      "datasource-errors": {
+        "no-rules": "This data source has no rules."
+      },
       "filter-sidebar": {
         "group-placeholder": "Filter by group...",
         "namespace-placeholder": "Filter by namespace...",
@@ -337,7 +332,8 @@
       "message": {
         "rule-name-is-required": "Rule name is required."
       },
-      "placeholder-give-your-alert-a-name": "Give your alert rule a name"
+      "placeholder-give-your-alert-a-name": "Give your alert rule a name",
+      "placeholder-recording": "Give your recording rule a name"
     },
     "rules": {
       "health": {
@@ -355,8 +351,8 @@
       }
     },
     "rules-error": {
-      "permission-denied": "Permission denied",
       "permission-denied-description": "You do not have permission to access rules from this data source.",
+      "unexpected-response": "The data source returned a response that does not match the Prometheus rules API ({{detail}})",
       "unknown": "An unknown error occurred"
     },
     "rules-filter": {
@@ -494,7 +490,6 @@
       }
     },
     "error": {
-      "message": "Failed to load Alertmanager status. Please check your data source configuration.",
       "title": "Error loading Alertmanager status"
     },
     "loading": "Loading Alertmanager status...",
@@ -562,7 +557,6 @@
       "title": "New Inhibit Rule"
     },
     "drawer": {
-      "default-title": "Inhibit Rule",
       "details": "Inhibit Rule Details",
       "edit": {
         "cancel-button": "Cancel",
@@ -653,7 +647,8 @@
       "confirm-button": "Delete",
       "confirm-title": "Delete receiver",
       "error": "Failed to delete receiver",
-      "in-use-warning": "This receiver is currently used by {{count}} route(s). Deleting it may cause alerts to not be delivered.",
+      "in-use-warning_one": "This receiver is currently used by {{count}} route(s). Deleting it may cause alerts to not be delivered.",
+      "in-use-warning_other": "This receiver is currently used by {{count}} route(s). Deleting it may cause alerts to not be delivered.",
       "in-use-warning-title": "Receiver is in use",
       "success": "Receiver deleted successfully"
     },
@@ -1218,6 +1213,7 @@
     }
   },
   "routes": {
+    "active-timings-label": "Active timings",
     "add": {
       "error": "Failed to add route",
       "success": "Successfully added route"
@@ -1289,6 +1285,7 @@
     "group-interval-label": "Group interval",
     "group-wait-label": "Group wait",
     "matchers-label": "Matchers",
+    "mute-timings-label": "Mute timings",
     "new-route": "New route",
     "no": "No",
     "no-routes-message": "No routing configuration is available in the Alertmanager.",
@@ -1299,6 +1296,7 @@
     "root-route-desc": "This is the root route. All alerts will be processed through this route and its children.",
     "root-route-title": "Root Route",
     "route-label": "Route",
+    "time-intervals-label": "Time intervals",
     "update": {
       "error": "Failed to update route",
       "success": "Successfully updated route"
@@ -1343,7 +1341,7 @@
       "count-filtered": "{{filtered}} of {{total}} instance(s)",
       "details": {
         "annotations": "Annotations",
-        "value": "<0>Value:</0> {alert.value}"
+        "value": "<strong>Value:</strong> {{value}}"
       },
       "empty": "No active alert instances",
       "filter": {
@@ -1359,6 +1357,7 @@
         "state-pending-count_one": "Pending ({{count}})",
         "state-pending-count_other": "Pending ({{count}})"
       },
+      "label-badge": "{{key}}={{value}}",
       "no-match": "No instances match the current filters"
     },
     "loading": "Loading rule details...",
@@ -1413,7 +1412,8 @@
   },
   "silences": {
     "affected-alerts": {
-      "count": "{{count}} alert(s) silenced",
+      "count_one": "{{count}} alert(s) silenced",
+      "count_other": "{{count}} alert(s) silenced",
       "error-message": "Failed to load affected alerts",
       "error-title": "Error loading alerts",
       "more-labels": "more",
@@ -1654,6 +1654,17 @@
       "years-label": "Years",
       "years-placeholder": "2024, 2025"
     },
+    "in-use": {
+      "as-active": "Active timing",
+      "as-mute": "Mute timing",
+      "error-title": "Couldn't check which routes use this time interval",
+      "error-tooltip": "The routes couldn't be loaded, so there's no telling whether removing this time interval is safe",
+      "heading": "Used by routes",
+      "inherited-receiver": "A route that inherits its receiver",
+      "loading-tooltip": "Checking which routes use this time interval",
+      "none": "No route uses this time interval",
+      "tooltip": "Remove this time interval from the routes using it first"
+    },
     "location-label": "Location",
     "months-label": "Months",
     "no-intervals": "No time intervals",
@@ -1663,6 +1674,10 @@
     "no-time-intervals-message": "No time intervals are configured in the Alertmanager.",
     "page-subtitle": "Define time windows for muting or activating notifications",
     "resource-label": "time intervals",
+    "route-count_one": "Used by {{count}} route",
+    "route-count_other": "Used by {{count}} routes",
+    "schedule-or": "or",
+    "schedule-title": "Schedule",
     "search-label": "Search time intervals by name",
     "search-placeholder": "Search time intervals",
     "times-label": "Times",

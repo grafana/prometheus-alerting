@@ -1,0 +1,13 @@
+# Vanilla Alertmanager, used as the "Test Alertmanager" data source.
+services:
+  alertmanager:
+    image: prom/alertmanager:v0.34.2@sha256:39d8bb3966c694a124428a3a88fbcffd40bd069129ecd47c059f8a3f17c55f3b
+    container_name: alertmanager-test
+    ports:
+      - '9093:9093'
+    volumes:
+      - ../../test-data/alertmanager:/etc/alertmanager
+    command:
+      - '--config.file=/etc/alertmanager/alertmanager.yml'
+      - '--storage.path=/alertmanager'
+      - '--cluster.listen-address='

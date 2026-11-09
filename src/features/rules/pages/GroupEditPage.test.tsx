@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { Route, Routes } from 'react-router-dom';
 
 import { setDataSourceSrv } from '@grafana/runtime';
@@ -150,7 +150,7 @@ describe('GroupEditPage', () => {
     await user.tab();
 
     const intervalError = await screen.findByText('Invalid duration format. Use formats like 1m, 30s, 1h.');
-    await user.click(screen.getByRole('button', { name: '5m' }));
+    await user.click(screen.getByRole('radio', { name: '5m' }));
 
     expect(intervalInput).toHaveValue('5m');
     await waitFor(() => expect(intervalError).not.toBeInTheDocument());

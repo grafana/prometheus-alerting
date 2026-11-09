@@ -1,0 +1,42 @@
+# Mimir (rules and Alertmanager), plus the two containers that load test data into it on startup.
+# Needs the services from minio.yaml.
+services:
+  mimir:
+    image: grafana/mimir:3.2.4@sha256:e4ff85d922c7c0a5131576d2659a1b98b3abfd73c92448dccf8ad3a6049a7ed8
+    container_name: mimir-test
+    ports:
+      - '9009:9009'
+    volumes:
+      - ../../test-data/mimir:/etc/mimir:ro
+      - type: tmpfs
+        target: /data
+    command:
+      - '-config.file=/etc/mimir/mimir.yaml'
+      - '-target=all,alertmanager'
+    depends_on:
+      minio:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+
+  mimir-rules-provisioner:
+    image: node:24.22.0-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f
+    container_name: mimir-rules-provisioner
+    depends_on:
+      - mimir
+    volumes:
+      - ../../test-data/mimir/rules:/rules:ro
+      - ../../test-data/mimir/provision-rules.mjs:/provision-rules.mjs:ro
+    restart: on-failure
+    command: ['node', '/provision-rules.mjs']
+
+  mimir-alertmanager-provisioner:
+    image: node:24.22.0-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f
+    container_name: mimir-alertmanager-provisioner
+    depends_on:
+      - mimir
+    volumes:
+      - ../../test-data/mimir/alertmanager:/alertmanager:ro
+      - ../../test-data/mimir/provision-alertmanager.mjs:/provision-alertmanager.mjs:ro
+    restart: on-failure
+    command: ['node', '/provision-alertmanager.mjs']
