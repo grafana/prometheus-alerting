@@ -8,6 +8,7 @@ import { KeyValueList } from '../KeyValueList/KeyValueList';
 import { alertmanagerApi } from '../../api/alertmanager/alertmanager.endpoints';
 import { useAlertmanagerSafe, type AlertmanagerHookResult } from '../../hooks/useAlertmanager';
 import { StoreProvider } from '../StoreProvider/StoreProvider';
+import { WaitForDataSources } from '../WaitForDataSources';
 import { sharedStore } from '../../store/store';
 import { AlertmanagerPicker } from '../AlertmanagerPicker/AlertmanagerPicker';
 import { ClusterStatus } from './ClusterStatus';
@@ -121,7 +122,9 @@ const AppConfigContent = ({ plugin }: AppConfigProps) => {
 
 const AppConfig = (props: AppConfigProps) => (
   <StoreProvider store={sharedStore}>
-    <AppConfigContent {...props} />
+    <WaitForDataSources>
+      <AppConfigContent {...props} />
+    </WaitForDataSources>
   </StoreProvider>
 );
 

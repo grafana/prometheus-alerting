@@ -1,10 +1,9 @@
 import { renderHook, waitFor } from '@testing-library/react';
-import { setDataSourceSrv } from '@grafana/runtime';
 import { http, HttpResponse } from 'msw';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { mockAlertmanagerDs } from '../../../test/fixtures/datasources';
-import { createMockDataSourceSrv, setMockGrafanaDataSources } from '../../../test/mocks/grafana-runtime';
+import { setMockGrafanaDataSources } from '../../../test/mocks/grafana-runtime';
 import { server } from '../../../test/server';
 import { createTestWrapper } from '../../../test/utils/test-wrapper';
 import { useAlertGroups } from './useAlertGroups';
@@ -12,7 +11,6 @@ import { useAlertGroups } from './useAlertGroups';
 describe('useAlertGroups', () => {
   beforeEach(() => {
     setMockGrafanaDataSources();
-    setDataSourceSrv(createMockDataSourceSrv());
   });
 
   it('skips the alert-instances request when requested by the caller', async () => {

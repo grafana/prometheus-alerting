@@ -4,17 +4,12 @@ import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { setDataSourceSrv } from '@grafana/runtime';
 import type { GettableSilence } from '@grafana/external-alertmanager/vanilla';
 
 import { AlertingPermission } from '../../../access-control/abilities';
 import { server } from '../../../test/server';
 import { mockAlertmanagerDs } from '../../../test/fixtures/datasources';
-import {
-  createMockDataSourceSrv,
-  setCurrentUserPermissions,
-  setMockGrafanaDataSources,
-} from '../../../test/mocks/grafana-runtime';
+import { setCurrentUserPermissions, setMockGrafanaDataSources } from '../../../test/mocks/grafana-runtime';
 import { createTestWrapper, TestMemoryRouter } from '../../../test/utils/test-wrapper';
 import SilencesPage from './SilencesList';
 
@@ -52,7 +47,6 @@ function renderSilences(path: string, silences: GettableSilence[]) {
 describe('SilencesPage silenceIds filter', () => {
   beforeEach(() => {
     setMockGrafanaDataSources();
-    setDataSourceSrv(createMockDataSourceSrv());
     setCurrentUserPermissions(AlertingPermission.InstancesRead, AlertingPermission.InstancesWrite);
   });
 

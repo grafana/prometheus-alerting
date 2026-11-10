@@ -445,6 +445,10 @@
       "silenced-by_other": "Silenced by {{count}} silence"
     }
   },
+  "app": {
+    "loading-data-sources": "Loading data sources...",
+    "loading-page": "Loading..."
+  },
   "app-config": {
     "alertmanager-selection": {
       "title": "Alertmanager"

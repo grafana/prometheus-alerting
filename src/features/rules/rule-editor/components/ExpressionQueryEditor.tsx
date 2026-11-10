@@ -4,7 +4,8 @@ import { useAsync } from '@react-hookz/web';
 
 import { CoreApp, DataSourcePluginContextProvider, GrafanaTheme2 } from '@grafana/data';
 import { Trans } from '@grafana/i18n';
-import { getDataSourceSrv } from '@grafana/runtime';
+import { getDataSourceInstance } from '@grafana/runtime/unstable';
+import { getLoadedDataSourceSettings } from '../../../../utils/dataSourceCatalog';
 import { DataQuery } from '@grafana/schema';
 import { useStyles2 } from '@grafana/ui';
 
@@ -26,7 +27,7 @@ export function ExpressionQueryEditor({ value, onChange, dataSourceUid }: Expres
     if (!dataSourceUid) {
       throw new Error('No datasource name provided');
     }
-    return await getDataSourceSrv().get(dataSourceUid);
+    return await getDataSourceInstance(dataSourceUid);
   });
 
   useEffect(() => {
@@ -62,7 +63,7 @@ export function ExpressionQueryEditor({ value, onChange, dataSourceUid }: Expres
   }
 
   // Get datasource instance settings
-  const dsi = getDataSourceSrv().getInstanceSettings(dataSourceUid);
+  const dsi = getLoadedDataSourceSettings(dataSourceUid);
 
   // Error state - datasource failed to load or doesn't have QueryEditor
   if (error || !dataSource || !dataSource?.components?.QueryEditor || !dsi) {

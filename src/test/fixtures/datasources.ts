@@ -200,7 +200,7 @@ export const mockAlertmanagerDs = AlertmanagerDataSourceInstanceSettingsFactory.
 
 /**
  * All mock datasources as a config object
- * Use this to mock @grafana/runtime config.datasources
+ * The standard set of data sources most tests start with (see setMockGrafanaDataSources)
  */
 export const mockDatasourcesConfig = {
   [mockPrometheusDs.uid]: mockPrometheusDs,

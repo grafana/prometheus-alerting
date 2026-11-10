@@ -120,7 +120,7 @@ afterAll(() => {
   server.close();
 });
 
-// Set up Grafana runtime mocks (config.datasources, getDataSourceSrv, etc.)
+// Set up Grafana runtime mocks (the loaded data sources, current user, etc.)
 setupGrafanaRuntimeMocks();
 
 // Grafana's own BackendSrv is not published, so install a fetch-backed one that MSW can intercept.

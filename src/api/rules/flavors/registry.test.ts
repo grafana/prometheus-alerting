@@ -1,7 +1,7 @@
-import { setDataSourceSrv } from '@grafana/runtime';
 import { describe, expect, it } from 'vitest';
 
 import { DataSourceInstanceSettingsFactory } from '../../../test/fixtures/datasources';
+import { setMockDataSourceList } from '../../../test/mocks/grafana-runtime';
 
 import {
   flavors,
@@ -10,15 +10,6 @@ import {
   isSupportedRulesSourceType,
   supportedRulesSourceTypes,
 } from './registry';
-
-function setupSrv(list: ReturnType<typeof DataSourceInstanceSettingsFactory.buildList>) {
-  setDataSourceSrv({
-    getList: () => list,
-    getInstanceSettings: (uid: string) => list.find((dataSource) => dataSource.uid === uid) ?? null,
-    get: () => Promise.resolve({} as any),
-    reload: () => Promise.resolve(),
-  } as any);
-}
 
 describe('flavor paths', () => {
   it('uses the Prometheus runtime rules and query paths', () => {
@@ -68,7 +59,7 @@ describe('getFlavorOrThrow', () => {
   it('resolves the flavor from the data source plugin type', () => {
     const prometheus = DataSourceInstanceSettingsFactory.build({ uid: 'prom-1', type: 'prometheus' });
     const loki = DataSourceInstanceSettingsFactory.build({ uid: 'loki-1', type: 'loki' });
-    setupSrv([prometheus, loki]);
+    setMockDataSourceList([prometheus, loki]);
 
     expect(getFlavorOrThrow(prometheus.uid)).toBe(flavors.prometheus);
     expect(getFlavorOrThrow(loki.uid)).toBe(flavors.loki);
@@ -76,13 +67,13 @@ describe('getFlavorOrThrow', () => {
 
   it('throws for an unsupported datasource type', () => {
     const graphite = DataSourceInstanceSettingsFactory.build({ uid: 'graphite-1', type: 'graphite' });
-    setupSrv([graphite]);
+    setMockDataSourceList([graphite]);
 
     expect(() => getFlavorOrThrow(graphite.uid)).toThrow('Unsupported rules datasource type: graphite');
   });
 
   it('throws for an unknown datasource', () => {
-    setupSrv([]);
+    setMockDataSourceList([]);
 
     expect(() => getFlavorOrThrow('missing')).toThrow('Could not find datasource settings for missing');
   });
@@ -91,7 +82,7 @@ describe('getFlavorOrThrow', () => {
 describe('getFlavor', () => {
   it('returns undefined instead of throwing for unsupported or missing data sources', () => {
     const graphite = DataSourceInstanceSettingsFactory.build({ uid: 'graphite-1', type: 'graphite' });
-    setupSrv([graphite]);
+    setMockDataSourceList([graphite]);
 
     expect(getFlavor('graphite-1')).toBeUndefined();
     expect(getFlavor('missing')).toBeUndefined();

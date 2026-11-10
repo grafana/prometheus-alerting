@@ -4,7 +4,6 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
 
-import { config } from '@grafana/runtime';
 import type { ComboboxOption } from '@grafana/ui';
 
 import { AlertmanagerPicker } from './AlertmanagerPicker/AlertmanagerPicker';
@@ -13,7 +12,12 @@ import { testIds } from './testIds';
 import { STORAGE_KEYS } from '../constants';
 import { useAlertmanager } from '../hooks/useAlertmanager';
 import { mockAlertmanagerDs, mockMimirAlertmanagerDs } from '../test/fixtures/datasources';
-import { mockMimirDs, mockPrometheusDs, setMockGrafanaDataSources } from '../test/mocks/grafana-runtime';
+import {
+  mockMimirDs,
+  mockPrometheusDs,
+  setMockDataSourceList,
+  setMockGrafanaDataSources,
+} from '../test/mocks/grafana-runtime';
 import { createTestWrapper, TestMemoryRouter } from '../test/utils/test-wrapper';
 
 vi.mock('@grafana/runtime');
@@ -92,7 +96,7 @@ describe('RequireAlertmanager', () => {
 
   it('renders the empty state when no Alertmanager is configured', () => {
     // Only non-Alertmanager data sources – rules still work, notification pages do not.
-    (config as any).datasources = { [mockPrometheusDs.uid]: mockPrometheusDs, [mockMimirDs.uid]: mockMimirDs };
+    setMockDataSourceList([mockPrometheusDs, mockMimirDs]);
 
     renderGuardedRoute();
 

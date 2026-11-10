@@ -2,17 +2,12 @@ import React from 'react';
 
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { setDataSourceSrv } from '@grafana/runtime';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AlertingPermission } from '../../../access-control/abilities';
 import { mockAlertmanagerDs, mockMimirAlertmanagerDs } from '../../../test/fixtures/datasources';
 import { setMimirAlertmanagerRawConfig } from '../../../test/handlers/mimir-alertmanager';
-import {
-  createMockDataSourceSrv,
-  setCurrentUserPermissions,
-  setMockGrafanaDataSources,
-} from '../../../test/mocks/grafana-runtime';
+import { setCurrentUserPermissions, setMockGrafanaDataSources } from '../../../test/mocks/grafana-runtime';
 import { createTestWrapper } from '../../../test/utils/test-wrapper';
 import { AlertmanagerConfiguration } from './AlertmanagerConfiguration';
 
@@ -46,7 +41,6 @@ function renderConfiguration(dataSourceUID: string) {
 describe('AlertmanagerConfiguration', () => {
   beforeEach(() => {
     setMockGrafanaDataSources();
-    setDataSourceSrv(createMockDataSourceSrv());
     setCurrentUserPermissions(AlertingPermission.NotificationsWrite);
     setMimirAlertmanagerRawConfig(storedDocument);
   });

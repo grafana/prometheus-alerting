@@ -3,48 +3,18 @@
  * These are for synchronous config/service lookups that don't make HTTP requests.
  */
 
-import { CurrentUser, OrgRole } from '@grafana/data';
-import { config, DataSourceSrv, setCurrentUser } from '@grafana/runtime';
+import { CurrentUser, DataSourceInstanceSettings, OrgRole } from '@grafana/data';
+import { config, setCurrentUser } from '@grafana/runtime';
+
+import { buildDataSourceCatalog, setDataSourceCatalog } from '../../utils/dataSourceCatalog';
 
 import {
-  DataSourceInstanceSettingsFactory,
   mockDatasourcesConfig,
   mockAlertmanagerDs,
+  mockLokiDs,
   mockMimirDs,
   mockPrometheusDs,
 } from '../fixtures/datasources';
-
-/**
- * Mock implementation of getDataSourceSrv().getInstanceSettings()
- * Returns mock datasource settings by UID
- */
-export function createMockDataSourceSrv(): DataSourceSrv {
-  const dataSources = Object.values(mockDatasourcesConfig).map((settings) =>
-    DataSourceInstanceSettingsFactory.build(settings)
-  );
-
-  const getInstanceSettings: DataSourceSrv['getInstanceSettings'] = (ref) => {
-    const uidOrName = typeof ref === 'string' ? ref : ref?.uid;
-    return dataSources.find((dataSource) => dataSource.uid === uidOrName || dataSource.name === uidOrName);
-  };
-
-  return {
-    get: async () => {
-      throw new Error('Data source instances are not available in this test mock');
-    },
-    getInstanceSettings,
-    getList: (filters) => {
-      if (!filters?.type) {
-        return dataSources;
-      }
-
-      const types = Array.isArray(filters.type) ? filters.type : [filters.type];
-      return dataSources.filter((dataSource) => types.includes(dataSource.type));
-    },
-    reload: async () => {},
-    registerRuntimeDataSource: () => {},
-  };
-}
 
 /**
  * Mock Grafana runtime config with datasources
@@ -89,14 +59,20 @@ const mockCurrentUser = {
   authenticatedBy: 'password',
 } satisfies CurrentUser;
 
-let originalDatasources: typeof config.datasources;
-
 /**
- * Restore the standard datasource configuration used by most unit tests. Pass overrides to add or
- * replace individual data sources, keyed by UID.
+ * Restore the standard data sources used by most unit tests. Pass overrides to add or replace
+ * individual data sources, keyed by UID.
+ *
+ * The plugin reads data sources from the catalog it loads at startup (utils/dataSourceCatalog.ts),
+ * so this fills that catalog directly.
  */
 export function setMockGrafanaDataSources(overrides: typeof mockDatasourcesConfig = {}) {
-  (config as any).datasources = { ...mockDatasourcesConfig, ...overrides };
+  setMockDataSourceList(Object.values({ ...mockDatasourcesConfig, ...overrides }));
+}
+
+/** Make exactly these data sources the loaded ones. Pass an empty list for "nothing configured". */
+export function setMockDataSourceList(list: DataSourceInstanceSettings[]) {
+  setDataSourceCatalog(buildDataSourceCatalog(list));
 }
 
 /**
@@ -104,8 +80,6 @@ export function setMockGrafanaDataSources(overrides: typeof mockDatasourcesConfi
  * Call this in beforeAll or at the top of jest-setup.
  */
 export function setupGrafanaRuntimeMocks() {
-  originalDatasources = config.datasources;
-
   // Apply mocks
   setMockGrafanaDataSources();
   setCurrentUser(mockCurrentUser);
@@ -121,7 +95,7 @@ export function setupGrafanaRuntimeMocks() {
  * Call this in afterEach to ensure test isolation.
  */
 export function resetGrafanaRuntimeMocks() {
-  (config as any).datasources = originalDatasources;
+  setMockGrafanaDataSources();
   mockCurrentUser.permissions = {};
 }
 
@@ -132,4 +106,4 @@ export function setCurrentUserPermissions(...permissions: string[]) {
 /**
  * Re-export mock datasources for convenience
  */
-export { mockAlertmanagerDs, mockMimirDs, mockPrometheusDs };
+export { mockAlertmanagerDs, mockLokiDs, mockMimirDs, mockPrometheusDs };

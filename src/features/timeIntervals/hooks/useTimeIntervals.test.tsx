@@ -1,18 +1,16 @@
 import { renderHook, waitFor } from '@testing-library/react';
 
 import type { ParsedUserConfiguration } from '@grafana/external-alertmanager/mimir';
-import { setDataSourceSrv } from '@grafana/runtime';
 
 import { mockMimirAlertmanagerDs } from '../../../test/fixtures/datasources';
 import { setMimirAlertmanagerConfig } from '../../../test/handlers/mimir-alertmanager';
-import { createMockDataSourceSrv, setMockGrafanaDataSources } from '../../../test/mocks/grafana-runtime';
+import { setMockGrafanaDataSources } from '../../../test/mocks/grafana-runtime';
 import { createTestWrapper } from '../../../test/utils/test-wrapper';
 import { useTimeIntervals } from './useTimeIntervals';
 
 describe('useTimeIntervals', () => {
   beforeEach(() => {
     setMockGrafanaDataSources();
-    setDataSourceSrv(createMockDataSourceSrv());
   });
 
   it('returns legacy interval definitions and prefers modern duplicates', async () => {

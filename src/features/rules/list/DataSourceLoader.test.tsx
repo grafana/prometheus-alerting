@@ -3,10 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { setDataSourceSrv } from '@grafana/runtime';
-
 import { server } from '../../../test';
-import { createMockDataSourceSrv } from '../../../test/mocks/grafana-runtime';
 import { createTestWrapper } from '../../../test/utils/test-wrapper';
 
 import { DataSourceLoader } from './DataSourceLoader';
@@ -48,9 +45,7 @@ async function findReported() {
 }
 
 describe('DataSourceLoader', () => {
-  beforeEach(() => {
-    setDataSourceSrv(createMockDataSourceSrv());
-  });
+  beforeEach(() => {});
 
   // Regression: the icon used to come only from feature discovery, so a data source whose discovery
   // failed lost its icon and was hard to tell apart from its neighbours in the list.

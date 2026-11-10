@@ -1,11 +1,9 @@
 import React from 'react';
-import { setDataSourceSrv } from '@grafana/runtime';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createMockDataSourceSrv } from '../../../test/mocks/grafana-runtime';
 import { TestMemoryRouter } from '../../../test/utils/test-wrapper';
 
 import { RulesFilter } from './RulesFilter';
@@ -36,9 +34,7 @@ function renderSidebar(initialSearch: string, previousSearch?: string) {
 }
 
 describe('RulesFilterSidebar', () => {
-  beforeEach(() => {
-    setDataSourceSrv(createMockDataSourceSrv());
-  });
+  beforeEach(() => {});
 
   it('shows free text from the search query as the rule name without rewriting the URL', async () => {
     renderSidebar('?search=ErrorRate');
