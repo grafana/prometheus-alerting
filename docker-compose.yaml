@@ -15,7 +15,7 @@ services:
     build:
       args:
         # The create-plugin default is older than the minimum Grafana version in src/plugin.json.
-        grafana_version: ${GRAFANA_VERSION:-13.1.0}
+        grafana_version: ${GRAFANA_VERSION:-13.2.0}
     environment:
       GF_USERS_DEFAULT_PERMISSIONS: Admin
       GF_AUTH_DISABLE_LOGIN_FORM: false
