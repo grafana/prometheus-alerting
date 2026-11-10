@@ -99,3 +99,40 @@ export function findExistingRoute(id: string, routeTree: RouteWithID): RouteWith
 
   return undefined;
 }
+
+/** The settings a child route takes from its parent when it doesn't set them itself. */
+const INHERITED_KEYS = ['receiver', 'group_by', 'group_wait', 'group_interval', 'repeat_interval'] as const;
+
+/**
+ * Returns a copy of the tree where every child route also carries the settings it gets from its
+ * parents, so the UI can show what a route really does without walking up the tree.
+ *
+ * A child takes its parent's value when it leaves the setting empty (missing, `null` or `''`).
+ * `group_by: []` also counts as empty, because Alertmanager treats it the same as not setting it.
+ * Matchers are never inherited. This works the same way as `computeInheritedTree` in
+ * `@grafana/alerting`, but on our Alertmanager route type, whose matchers are plain strings.
+ */
+export function computeInheritedTree(parent: RouteWithID): RouteWithID {
+  return {
+    ...parent,
+    routes: parent.routes?.map((child) => {
+      const inherited: Partial<RouteWithID> = {};
+
+      for (const key of INHERITED_KEYS) {
+        const parentValue = parent[key];
+        const childValue = child[key];
+        const childIsEmpty =
+          childValue === undefined ||
+          childValue === null ||
+          childValue === '' ||
+          (Array.isArray(childValue) && childValue.length === 0 && key === 'group_by');
+
+        if (parentValue != null && childIsEmpty) {
+          Object.assign(inherited, { [key]: parentValue });
+        }
+      }
+
+      return computeInheritedTree({ ...child, ...inherited });
+    }),
+  };
+}

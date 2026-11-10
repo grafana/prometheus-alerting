@@ -129,6 +129,17 @@ describe('RouteEditForm timing fields', () => {
     setMockGrafanaDataSources();
     setDataSourceSrv(createMockDataSourceSrv());
     setMimirAlertmanagerConfig(config);
+
+    // happy-dom doesn't lay anything out, so every element is 0px and the Combobox's virtualised
+    // list renders no options. Give elements a size so the options show up and can be clicked.
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(240);
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(200);
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(240);
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(200);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   it('hides timing selectors and omits timing values when submitting the root route', async () => {
@@ -162,11 +173,11 @@ describe('RouteEditForm timing fields', () => {
 
     const muteTimings = ui.muteTimingsCombo.get();
     await user.click(muteTimings);
-    await user.keyboard('{ArrowDown}{ArrowDown}{Enter}');
+    await user.click(await screen.findByRole('option', { name: /holidays/ }));
 
     const activeTimings = ui.activeTimingsCombo.get();
     await user.click(activeTimings);
-    await user.keyboard('{ArrowDown}{ArrowDown}{Enter}');
+    await user.click(await screen.findByRole('option', { name: /holidays/ }));
 
     expect(screen.getAllByText('december')).toHaveLength(2);
   });
@@ -200,7 +211,7 @@ describe('RouteEditForm timing fields', () => {
 
     const muteTimings = ui.muteTimingsCombo.get();
     await user.click(muteTimings);
-    await user.keyboard('{ArrowDown}{ArrowDown}{Enter}');
+    await user.click(await screen.findByRole('option', { name: /holidays/ }));
 
     await user.click(ui.saveButton.get());
 

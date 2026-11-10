@@ -34,7 +34,7 @@ This plugin works with data source-managed alert rules and Alertmanager resource
 
 To use the Prometheus Alerting plugin, you need:
 
-- Grafana 13.2.0 or later (OSS, Enterprise, or Cloud).
+- Grafana 13.3.0 or later (OSS, Enterprise, or Cloud).
 - A Prometheus, Mimir, Cortex, or Loki data source, to manage alert rules.
 - An Alertmanager data source, to manage routing, receivers, silences, and the rest of the Alertmanager configuration.
 

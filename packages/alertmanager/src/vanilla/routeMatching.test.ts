@@ -275,9 +275,10 @@ describe('upstream compatibility', () => {
       // Build upstream matchers independently so shared normalization cannot hide fixture errors.
       const reference = {
         id: route.id,
+        continue: false,
         routes: [
-          { id: route.routes![0].id, continue: true, matchers: [{ label: 'service', type, value }] },
-          { id: route.routes![1].id },
+          { id: route.routes![0].id, continue: true, matchers: [{ label: 'service', type, value }], routes: [] },
+          { id: route.routes![1].id, continue: false, routes: [] },
         ],
       };
       const alerts = [{}, { service: '' }, { service: 'API' }, { service: 'worker' }, { service: 'other' }].map(

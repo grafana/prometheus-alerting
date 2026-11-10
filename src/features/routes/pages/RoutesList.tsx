@@ -7,10 +7,14 @@ import { ViewState } from '../../../components/ViewState';
 import { isAbilityAllowed } from '../../../access-control/abilities';
 import { RouteAction } from '../../../access-control/abilities.routes';
 import { t } from '@grafana/i18n';
-import { computeInheritedTree } from '@grafana/alerting';
 import { RouteCard, RouteCardActions } from '../components/RouteCard';
 import { AlertmanagerError } from '../../../components/AlertmanagerError';
-import { findExistingRoute, Receiver, type RouteWithID } from '@grafana/external-alertmanager/vanilla';
+import {
+  computeInheritedTree,
+  findExistingRoute,
+  Receiver,
+  type RouteWithID,
+} from '@grafana/external-alertmanager/vanilla';
 import { RouteViewDrawer } from '../components/RouteViewDrawer';
 import { RouteEditDrawer } from '../components/RouteEditDrawer';
 import { ReceiverDrawer } from '../../receivers/components/ReceiverDrawer';
