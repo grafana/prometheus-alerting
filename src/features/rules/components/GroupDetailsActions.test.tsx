@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { reloadDataSourceInstanceSettings } from '@grafana/runtime/unstable';
+import { reloadDataSourceInstanceSettings } from '@grafana/runtime';
 import { render, screen, waitFor } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 

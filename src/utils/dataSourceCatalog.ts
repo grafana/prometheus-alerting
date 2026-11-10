@@ -1,5 +1,5 @@
 import { DataSourceInstanceSettings } from '@grafana/data';
-import { getDataSourceInstanceList, getDataSourceInstanceSettings } from '@grafana/runtime/unstable';
+import { getDataSourceInstanceList, getDataSourceInstanceSettings } from '@grafana/runtime';
 
 import { AlertmanagerDataSourceSettings } from '../types/datasources';
 
@@ -9,10 +9,6 @@ import { AlertmanagerDataSourceSettings } from '../types/datasources';
  * Grafana is moving to loading data sources on demand, so plugins can't read them straight from
  * boot data (`config.datasources`) any more. We load the ones we care about up front with the
  * async API, and everything else reads from here without waiting.
- *
- * The async API comes from `@grafana/runtime/unstable` because Grafana 13.2, our oldest supported
- * version, only has it there. 13.3 also exports it from `@grafana/runtime` itself; switch to that
- * once 13.3 is the oldest version we support.
  *
  * Data sources added or changed after the plugin loaded show up after a page reload — the same as
  * with `config.datasources`.

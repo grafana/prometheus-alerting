@@ -1,9 +1,10 @@
-import { getDataSourceInstanceList, getDataSourceInstanceSettings } from '@grafana/runtime/unstable';
+import { getDataSourceInstanceList, getDataSourceInstanceSettings } from '@grafana/runtime';
 import { vi } from 'vitest';
 
 import { DataSourceInstanceSettingsFactory } from '../test/fixtures/datasources';
 
-vi.mock('@grafana/runtime/unstable', () => ({
+vi.mock('@grafana/runtime', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@grafana/runtime')>()),
   getDataSourceInstanceList: vi.fn(),
   getDataSourceInstanceSettings: vi.fn(),
 }));

@@ -1,4 +1,4 @@
-import { reloadDataSourceInstanceSettings } from '@grafana/runtime/unstable';
+import { reloadDataSourceInstanceSettings } from '@grafana/runtime';
 import { renderHook, waitFor } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 

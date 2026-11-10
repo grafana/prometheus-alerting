@@ -4,7 +4,7 @@ import { useAsync } from '@react-hookz/web';
 
 import { CoreApp, DataSourcePluginContextProvider, GrafanaTheme2 } from '@grafana/data';
 import { Trans } from '@grafana/i18n';
-import { getDataSourceInstance } from '@grafana/runtime/unstable';
+import { getDataSourceInstance } from '@grafana/runtime';
 import { getLoadedDataSourceSettings } from '../../../../utils/dataSourceCatalog';
 import { DataQuery } from '@grafana/schema';
 import { useStyles2 } from '@grafana/ui';

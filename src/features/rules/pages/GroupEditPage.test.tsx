@@ -5,7 +5,7 @@ import { http, HttpResponse } from 'msw';
 import * as yaml from 'js-yaml';
 import { Route, Routes } from 'react-router-dom';
 
-import { reloadDataSourceInstanceSettings } from '@grafana/runtime/unstable';
+import { reloadDataSourceInstanceSettings } from '@grafana/runtime';
 import type { RulerRuleGroupDTO } from '@grafana/external-rules/vanilla';
 
 import { server } from '../../../test';
