@@ -20,7 +20,7 @@ services:
         condition: service_completed_successfully
 
   mimir-rules-provisioner:
-    image: node:24.22.0-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f
+    image: node:24.22.3-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
     container_name: mimir-rules-provisioner
     depends_on:
       - mimir
@@ -31,7 +31,7 @@ services:
     command: ['node', '/provision-rules.mjs']
 
   mimir-alertmanager-provisioner:
-    image: node:24.22.0-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f
+    image: node:24.22.3-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
     container_name: mimir-alertmanager-provisioner
     depends_on:
       - mimir
