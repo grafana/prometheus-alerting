@@ -65,7 +65,7 @@
     "rev-dep": "3.3.0",
     "rspack-plugin-virtual-module": "1.0.1",
     "sass": "1.108.1",
-    "sass-loader": "16.0.8",
+    "sass-loader": "17.1.0",
     "ts-checker-rspack-plugin": "1.7.2",
     "typescript": "6.0.3",
     "vite": "8.3.7",
