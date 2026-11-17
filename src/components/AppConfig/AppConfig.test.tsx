@@ -43,7 +43,7 @@ describe('Components/AppConfig', () => {
     } as unknown as AppConfigProps;
   });
 
-  test('renders the Alertmanager selection fieldset', () => {
+  test('renders the Alertmanager selection fieldset', async () => {
     const plugin = { meta: { ...props.plugin.meta, enabled: false } };
 
     // @ts-ignore - We don't need to provide `addConfigPage()` and `setChannelSupport()` for these tests
@@ -51,6 +51,9 @@ describe('Components/AppConfig', () => {
 
     expect(screen.queryByRole('group', { name: /alertmanager/i })).toBeInTheDocument();
     expect(screen.getByTestId('alertmanager-picker')).toBeInTheDocument();
+    // Let the status request finish here. Left running, it gets cancelled by a later test's
+    // `resetApiState()`, and the cancelled request prints a "socket hang up" error.
+    expect(await screen.findByRole('group', { name: 'Cluster Status' })).toBeInTheDocument();
   });
 
   test('shows warning when no alertmanager is configured', () => {

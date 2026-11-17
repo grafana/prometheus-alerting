@@ -395,6 +395,9 @@ importers:
       prettier:
         specifier: 3.9.10
         version: 3.9.10
+      react-inlinesvg:
+        specifier: 4.3.0
+        version: 4.3.0(react@19.3.1)
       replace-in-file-webpack-plugin:
         specifier: 1.0.6
         version: 1.0.6
