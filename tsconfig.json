@@ -4,15 +4,5 @@
     "ignoreDeprecations": "6.0",
     "rootDir": "."
   },
-  "include": ["src", "tests", "packages", ".config/types"],
-  "ts-node": {
-    "compilerOptions": {
-      "module": "commonjs",
-      "target": "es5",
-      "esModuleInterop": true,
-      "moduleResolution": "node",
-      "ignoreDeprecations": "6.0"
-    },
-    "transpileOnly": true
-  }
+  "include": ["src", "tests", "packages", ".config/types"]
 }

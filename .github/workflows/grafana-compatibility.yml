@@ -29,4 +29,9 @@ jobs:
         with:
           module: ${{ steps.find-module-ts.outputs.modulets }}
           comment-pr: 'no'
-          fail-if-incompatible: 'yes'
+          # The check compares our minimum Grafana version (grafanaDependency in plugin.json)
+          # with the newest release. Any change to the type of something we import gets flagged,
+          # even fields we never read. We still support on-prem Grafana 13.1, so every new
+          # Grafana release turns this red on all PRs (13.3.0 did on 2026-10-27, because of `config`).
+          # Keep the report in the job log, but don't block PRs on it.
+          fail-if-incompatible: 'no'

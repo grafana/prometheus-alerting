@@ -20,7 +20,7 @@ const NEVER_FAST_TRACK = [
   /^\.github\//,
   /^scripts\//,
   /^provisioning\//,
-  /^webpack\.config\.ts$/,
+  /^rspack\.config\.ts$/,
   /^docker-compose\.yaml$/,
   /^mise/,
   // The rating machinery itself, and the build config the plugin scaffold owns.
