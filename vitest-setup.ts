@@ -3,7 +3,6 @@
 // Vitest setup file
 import React from 'react';
 import { vi } from 'vitest';
-import type { Window as HappyDOMWindow } from 'happy-dom';
 import '@testing-library/jest-dom/vitest';
 
 // Import MSW server
@@ -30,12 +29,13 @@ import { resetVanillaAlertmanagerState } from './src/test/handlers/alertmanager'
  * that, the name resolves to nothing here and the copy @grafana/ui loads is left alone.
  * Keep its version the same as the one @grafana/ui depends on.
  */
-vi.mock('react-inlinesvg', () => {
+vi.mock(import('react-inlinesvg'), () => {
   return {
     default: ({ src }: { src: string }) => {
-      // testId will be the file name without extension (e.g. `public/img/icons/angle-double-down.svg` -> `angle-double-down`)
-      const SVG_FILE_NAME_REGEX = /(.+)\/(.+)\.svg$/;
-      const testId = src.replace(SVG_FILE_NAME_REGEX, '$2');
+      // testId will be the file name without extension (e.g. `public/img/icons/angle-double-down.svg` -> `angle-double-down`).
+      // Only icon paths get one: some images (EmptyState's illustrations) come in as long inline `data:` strings, and
+      // a regex like /(.+)\/(.+)\.svg$/ took seconds to give up on those.
+      const testId = src.endsWith('.svg') ? src.slice(src.lastIndexOf('/') + 1, -'.svg'.length) : undefined;
       return React.createElement('svg', {
         xmlns: 'http://www.w3.org/2000/svg',
         'data-testid': testId,
@@ -97,34 +97,6 @@ if (typeof HTMLCanvasElement !== 'undefined') {
  */
 if (!document.doctype) {
   document.insertBefore(document.implementation.createDocumentType('html', '', ''), document.documentElement);
-}
-
-/**
- * Answer icon requests inside happy-dom
- *
- * Some icon requests to `/public/build/img/icons/...` still get past the react-inlinesvg mock
- * above. Without this, two tests time out when the whole suite runs.
- *
- * MSW used to answer those, but MSW 3 sometimes hands the connection to the real
- * `localhost:3000` before it has read the request, usually when the machine is busy running the
- * whole suite. When a test ends, happy-dom aborts any fetch that is still going, and each of
- * those prints a "socket hang up" error. If `mise run server` is running, the requests even reach
- * the local Grafana.
- *
- * Answering here means icon requests never leave happy-dom, so MSW doesn't see them.
- */
-const happyDOM: HappyDOMWindow['happyDOM'] | undefined = Reflect.get(globalThis, 'happyDOM');
-if (happyDOM) {
-  happyDOM.settings.fetch.interceptor = {
-    beforeAsyncRequest: async ({ request, window }) => {
-      if (new URL(request.url).pathname.startsWith('/public/build/img/icons/')) {
-        return new window.Response('<svg xmlns="http://www.w3.org/2000/svg"/>', {
-          headers: { 'Content-Type': 'image/svg+xml' },
-        });
-      }
-      return undefined;
-    },
-  };
 }
 
 /**
