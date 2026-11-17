@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 
 import { groupBy, isEmpty } from 'lodash';
 
@@ -79,16 +79,6 @@ function PaginatedGroupsLoader({
   // However, if there are filters, we need to fetch more groups from the API to populate one frontend page
   const apiGroupPageSize = getApiGroupPageSize(hasFilters);
 
-  const [generator] = useState(() =>
-    toIndividualRuleGroups(prometheusGroupsGenerator(rulesSourceIdentifier, apiGroupPageSize))
-  );
-
-  useEffect(() => {
-    return () => {
-      generator.return();
-    };
-  }, [generator]);
-
   const filterFn = useMemo(
     () => (group: RuleGroup) =>
       groupFilterFn(group, {
@@ -99,7 +89,7 @@ function PaginatedGroupsLoader({
   );
 
   const { isLoading, groups, hasReceivedGroups, hasMoreGroups, fetchMoreGroups, error } = useLazyLoadPrometheusGroups(
-    generator,
+    () => toIndividualRuleGroups(prometheusGroupsGenerator(rulesSourceIdentifier, apiGroupPageSize)),
     FRONTED_GROUPED_PAGE_SIZE,
     filterFn
   );
