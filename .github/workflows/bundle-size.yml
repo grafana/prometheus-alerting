@@ -26,15 +26,15 @@ jobs:
           persist-credentials: false
 
       - name: Install mise tools
-        uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
+        uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
         with:
           # Pin mise itself. Without this the action asks mise.jdx.dev/VERSION for
           # "latest", which has pointed at releases that were not on GitHub yet and
           # 404'd the download. Pinning also means the binary that installs our
           # verified tools is itself a known one, checked against sha256 below.
           # Bump both together — the hash is of the extracted linux-x64 binary.
-          version: v2026.11.5
-          sha256: 7a5b051d6f17d335c502f8047a5175cf3103f347d91942771c60da4e302ebcb0
+          version: v2026.11.10
+          sha256: b603a4f48563fc379a794d9ea2cf9f709ed276c9141068604cb0c59fa3e674a9
           install: true
           install_args: node pnpm # lefthook is only for local Git hooks, so CI skips it
           cache: false
