@@ -4,15 +4,15 @@ runs:
   using: 'composite'
   steps:
     - name: Setup mise
-      uses: jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785 # v5.2.8
+      uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
       with:
         # Pin mise itself. Without this the action asks mise.jdx.dev/VERSION for
         # "latest", which has pointed at releases that were not on GitHub yet and
         # 404'd the download. Pinning also means the binary that installs our
         # verified tools is itself a known one, checked against sha256 below.
         # Bump both together — the hash is of the extracted linux-x64 binary.
-        version: v2026.11.7
-        sha256: 8f5426d9971eaf713b37509749174ca69cf2f08b8b25e389168dcfcab9cd1a4d
+        version: v2026.11.10
+        sha256: b603a4f48563fc379a794d9ea2cf9f709ed276c9141068604cb0c59fa3e674a9
         install: true # runs `mise install` using committed mise.lock
         install_args: node pnpm # lefthook is only for local Git hooks, so CI skips it
         cache: false # disabled — a restored cache skips the checksum check; downloading fresh means mise.lock verifies every binary

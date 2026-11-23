@@ -20,11 +20,6 @@ overrides:
   # stick to APIs that 10.x kept (helpers.arrayElement, number.int, string.alphanumeric and
   # friends) - not helpers.fake, which is the one the advisory is about.
   '@faker-js/faker': '^10.5.0'
-  # Crosses a major, reached only through @typescript-eslint/typescript-estree (pulled in by
-  # @grafana/i18n's lint helpers), which still asks for ^10. 11.0.0 only raised the minimum Node
-  # version; the named `minimatch` / `Minimatch` exports typescript-estree uses are unchanged.
-  # Scoped to 10.x so the old copy eslint uses (3.x, CommonJS API) is left alone.
-  minimatch@>=10.0.0 <11.0.1: ^11.0.1
 
 auditConfig:
   ignoreGhsas:
