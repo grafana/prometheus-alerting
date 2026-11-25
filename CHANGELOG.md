@@ -1,5 +1,42 @@
 # Changelog
 
+## [1.10.0](https://github.com/grafana/prometheus-alerting/compare/v1.9.0...v1.10.0) (2026-11-25)
+
+
+### 🎉 Features
+
+* **rules:** record data source diagnostics in the rule list ([#333](https://github.com/grafana/prometheus-alerting/issues/333)) ([72910d3](https://github.com/grafana/prometheus-alerting/commit/72910d3c1583c3552f6063bfba686fa3560c1f61))
+
+
+### 🐛 Bug Fixes
+
+* **alerts:** show filtered empty state with a clear filters action ([#350](https://github.com/grafana/prometheus-alerting/issues/350)) ([f76e4a3](https://github.com/grafana/prometheus-alerting/commit/f76e4a3b7b9fe47f17593238d00c4fb3f75c1ffe))
+* **ci:** use published mise release tag ([#364](https://github.com/grafana/prometheus-alerting/issues/364)) ([6230503](https://github.com/grafana/prometheus-alerting/commit/6230503a938f8a83cfedab5ad34361fa249d701b))
+* **ci:** use published mise release tag in setup-node action ([#365](https://github.com/grafana/prometheus-alerting/issues/365)) ([af0d1c2](https://github.com/grafana/prometheus-alerting/commit/af0d1c2d2f6d0fef695b44e2570dc7e2152d5a1b))
+* **rules:** keep the grouped rule list loading under StrictMode ([#389](https://github.com/grafana/prometheus-alerting/issues/389)) ([d8ad74f](https://github.com/grafana/prometheus-alerting/commit/d8ad74f700f19e45ebddf6b15a652d922d74d7d7))
+* **security:** bump vulnerable dependencies and consolidate renovate updates ([#381](https://github.com/grafana/prometheus-alerting/issues/381)) ([01d85c6](https://github.com/grafana/prometheus-alerting/commit/01d85c6e3c87fdc0399ddbe7a26ff30c2a470989))
+* **security:** bump vulnerable dependencies and drop stale overrides ([#363](https://github.com/grafana/prometheus-alerting/issues/363)) ([5e898c3](https://github.com/grafana/prometheus-alerting/commit/5e898c38ec32f302709ce51a27861fdd5a0052a8))
+* **security:** bump vulnerable dependencies and drop stale overrides ([#372](https://github.com/grafana/prometheus-alerting/issues/372)) ([5e3394e](https://github.com/grafana/prometheus-alerting/commit/5e3394ea8afcb6573aac5359276451b700b5c77a))
+* **time-intervals:** validate time format, range and timezone in the form ([#352](https://github.com/grafana/prometheus-alerting/issues/352)) ([57669f1](https://github.com/grafana/prometheus-alerting/commit/57669f17994b8a081accdb1b71e5bb90519936b2))
+
+
+### ♻️ Code Refactoring
+
+* **rules:** use RadioButtonGroup for evaluation intervals ([#366](https://github.com/grafana/prometheus-alerting/issues/366)) ([d749bd7](https://github.com/grafana/prometheus-alerting/commit/d749bd70b3b112c6fd715fc8f4a4c9ffc30a627f))
+
+
+### ✅ Tests
+
+* clear socket hang-ups and React warnings from the unit test output ([#388](https://github.com/grafana/prometheus-alerting/issues/388)) ([6ac6021](https://github.com/grafana/prometheus-alerting/commit/6ac6021646c13a172e548b8c0aa20728da06d892))
+
+
+### 🔧 Chores
+
+* **build:** move to rspack 2 with create-plugin's rspack addition ([#302](https://github.com/grafana/prometheus-alerting/issues/302)) ([1f4498c](https://github.com/grafana/prometheus-alerting/commit/1f4498cda3063ff70044b60a33b1386ba02e444d))
+* **deps:** lock file maintenance ([#394](https://github.com/grafana/prometheus-alerting/issues/394)) ([0a7b1d0](https://github.com/grafana/prometheus-alerting/commit/0a7b1d03f39bf087a3ec26811f2b4bc42b52c5c0))
+* **deps:** update all non-major dependencies ([#359](https://github.com/grafana/prometheus-alerting/issues/359)) ([9272132](https://github.com/grafana/prometheus-alerting/commit/9272132ef69db5107e1f7e989dbfb5b2ea1004c4))
+* **dev:** provision an intentionally broken Prometheus data source ([#357](https://github.com/grafana/prometheus-alerting/issues/357)) ([22586ec](https://github.com/grafana/prometheus-alerting/commit/22586ec02cf8f1e2dbfd3708e74d9dec7e7b11d7))
+
 ## [1.9.0](https://github.com/grafana/prometheus-alerting/compare/v1.8.0...v1.9.0) (2026-10-21)
 
 
