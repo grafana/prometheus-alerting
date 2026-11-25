@@ -7,7 +7,7 @@ import {
   type FieldPathByValue,
   type FieldValues,
 } from 'react-hook-form';
-import { Checkbox, Field, Input, TextArea } from '@grafana/ui';
+import { Box, Checkbox, Field, Input, Stack, TextArea } from '@grafana/ui';
 
 /**
  * Builds the form fields for one integration, tied to that integration's own settings type.
@@ -117,6 +117,7 @@ export function createFormFields<Values extends FieldValues>() {
     const { control } = useFormContext<Values>();
     const { field } = useController<Values, Name>({ name, control });
     const error = useFieldError(name);
+    const rendered = children(field);
     return (
       <Field
         noMargin
@@ -126,10 +127,19 @@ export function createFormFields<Values extends FieldValues>() {
         invalid={Boolean(error)}
         error={error}
       >
-        {children(field)}
+        {isLayout(rendered) ? <>{rendered}</> : rendered}
       </Field>
     );
   }
 
   return { TextField, TextAreaField, CheckboxField, ControlledField };
+}
+
+/**
+ * `Field` copies `invalid` onto its child so an input can show a red border. A list editor starts
+ * with a `Stack` or `Box` instead, which hands `invalid` on to a plain `<div>`, and React warns
+ * about that. `Field` leaves a fragment alone, so those get wrapped in one.
+ */
+function isLayout(element: React.ReactElement) {
+  return element.type === Stack || element.type === Box;
 }

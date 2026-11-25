@@ -76,20 +76,23 @@ export const LabelsField = () => {
         description={t('alerting.labels-field.description-labels', 'Add labels to help you better manage your rules.')}
       >
         <Field invalid={!!labelsError} error={labelsError} noMargin>
-          <Stack direction="column" gap={1}>
-            {nonEmptyLabels.length > 0 ? (
-              <AlertLabels labels={labelsRecord} size="sm" />
-            ) : (
-              <Text variant="bodySmall" color="secondary">
-                {t('alerting.labels-field.no-labels', 'No labels defined')}
-              </Text>
-            )}
-            <Button type="button" variant="secondary" size="sm" onClick={() => setShowModal(true)}>
-              {nonEmptyLabels.length > 0
-                ? t('alerting.labels-field.edit-labels', 'Edit labels')
-                : t('alerting.labels-field.add-labels', 'Add labels')}
-            </Button>
-          </Stack>
+          {/* The fragment stops Field copying `invalid` onto the Stack, which would put it on a plain <div> */}
+          <>
+            <Stack direction="column" gap={1}>
+              {nonEmptyLabels.length > 0 ? (
+                <AlertLabels labels={labelsRecord} size="sm" />
+              ) : (
+                <Text variant="bodySmall" color="secondary">
+                  {t('alerting.labels-field.no-labels', 'No labels defined')}
+                </Text>
+              )}
+              <Button type="button" variant="secondary" size="sm" onClick={() => setShowModal(true)}>
+                {nonEmptyLabels.length > 0
+                  ? t('alerting.labels-field.edit-labels', 'Edit labels')
+                  : t('alerting.labels-field.add-labels', 'Add labels')}
+              </Button>
+            </Stack>
+          </>
         </Field>
       </RuleEditorSection>
 

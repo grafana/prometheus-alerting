@@ -1,4 +1,4 @@
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { setDataSourceSrv } from '@grafana/runtime';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { parse as parseYaml } from 'yaml';
@@ -67,7 +67,7 @@ describe('useUpdateAlertmanagerConfigYaml', () => {
       wrapper: createTestWrapper(mockMimirAlertmanagerDs.uid),
     });
 
-    await result.current.updateConfiguration('route:\n  receiver: other\nreceivers:\n  - name: other\n');
+    await act(() => result.current.updateConfiguration('route:\n  receiver: other\nreceivers:\n  - name: other\n'));
 
     const written = parseYaml(getMimirAlertmanagerRawConfig() ?? '');
     expect(written.alertmanager_config).toBe('route:\n  receiver: other\nreceivers:\n  - name: other\n');
@@ -107,7 +107,7 @@ describe('useUpdateAlertmanagerConfigYaml', () => {
       wrapper: createTestWrapper(mockMimirAlertmanagerDs.uid),
     });
 
-    await result.current.updateConfiguration('route:\n  receiver: other\nreceivers:\n  - name: other\n');
+    await act(() => result.current.updateConfiguration('route:\n  receiver: other\nreceivers:\n  - name: other\n'));
 
     const written = parseYaml(getMimirAlertmanagerRawConfig() ?? '');
     expect(written.alertmanager_config).toContain('receiver: other');

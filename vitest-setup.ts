@@ -21,14 +21,21 @@ import { resetVanillaAlertmanagerState } from './src/test/handlers/alertmanager'
  * React InlineSVG Mock
  * Due to the @grafana/ui Icon component making fetch requests to
  * `/public/img/icon/<icon_name>.svg` we need to mock react-inlinesvg to prevent
- * the failed fetch requests from displaying errors in console.
+ * the failed fetch requests from displaying errors in console. The real icon also
+ * updates its state once the SVG arrives, which React reports as an `act(...)` warning
+ * because by then the test has moved on.
+ *
+ * react-inlinesvg is listed in our own devDependencies only so this mock works: without
+ * that, the name resolves to nothing here and the copy @grafana/ui loads is left alone.
+ * Keep its version the same as the one @grafana/ui depends on.
  */
-vi.mock('react-inlinesvg', () => {
+vi.mock(import('react-inlinesvg'), () => {
   return {
     default: ({ src }: { src: string }) => {
-      // testId will be the file name without extension (e.g. `public/img/icons/angle-double-down.svg` -> `angle-double-down`)
-      const SVG_FILE_NAME_REGEX = /(.+)\/(.+)\.svg$/;
-      const testId = src.replace(SVG_FILE_NAME_REGEX, '$2');
+      // testId will be the file name without extension (e.g. `public/img/icons/angle-double-down.svg` -> `angle-double-down`).
+      // Only icon paths get one: some images (EmptyState's illustrations) come in as long inline `data:` strings, and
+      // a regex like /(.+)\/(.+)\.svg$/ took seconds to give up on those.
+      const testId = src.endsWith('.svg') ? src.slice(src.lastIndexOf('/') + 1, -'.svg'.length) : undefined;
       return React.createElement('svg', {
         xmlns: 'http://www.w3.org/2000/svg',
         'data-testid': testId,
@@ -81,6 +88,15 @@ if (typeof HTMLCanvasElement !== 'undefined') {
     rect: vi.fn(),
     clip: vi.fn(),
   })) as any;
+}
+
+/**
+ * HTML5 doctype
+ * happy-dom starts with a document that has no doctype, and @hello-pangea/dnd (the drag and drop
+ * library) warns about that every time it renders. A real Grafana page has one.
+ */
+if (!document.doctype) {
+  document.insertBefore(document.implementation.createDocumentType('html', '', ''), document.documentElement);
 }
 
 /**
