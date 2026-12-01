@@ -7,6 +7,10 @@ verifyDepsBeforeRun: install
 # Renovate opens a security update for a version newer than that, it adds that version to
 # minimumReleaseAgeExclude itself. Delete the entry once the version is older than 3 days.
 minimumReleaseAge: 4320
+minimumReleaseAgeExclude:
+  # Patched version for GHSA-ghv9-86vm-4v8m (cross-spawn command injection on Windows). Published
+  # 2026-11-29, so it passes the 3 day gate on 2026-12-02. Delete this entry after that.
+  - cross-spawn@7.1.2
 
 # Security overrides only stay while something still asks for a vulnerable version. To check
 # whether one is still needed, delete it, resolve from scratch (`pnpm install --lockfile-only`
