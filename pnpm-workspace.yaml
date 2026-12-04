@@ -19,6 +19,10 @@ overrides:
   # stick to APIs that 10.x kept (helpers.arrayElement, number.int, string.alphanumeric and
   # friends) - not helpers.fake, which is the one the advisory is about.
   '@faker-js/faker': '^10.5.0'
+  # @grafana/data (and so everything Grafana-related here) pins dompurify to exactly 3.4.18, which
+  # has a high-severity advisory (GHSA-hrxw-jjj6-2g2j). 3.5.0 is a minor bump on the same 3.x API.
+  # Scoped to the vulnerable range, so it does nothing once @grafana/data asks for a patched version.
+  dompurify@<3.5.0: ^3.5.0
 
 auditConfig:
   ignoreGhsas:
