@@ -53,3 +53,8 @@ allowBuilds:
   core-js: false
   esbuild: true
   msw: true
+minimumReleaseAgeExclude:
+  # Renovate security update: glob@14.0.6
+  - glob@14.0.6
+  # Renovate security update: ws@8.23.0
+  - ws@8.23.0
