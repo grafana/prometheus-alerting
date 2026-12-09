@@ -19,10 +19,6 @@ overrides:
   # stick to APIs that 10.x kept (helpers.arrayElement, number.int, string.alphanumeric and
   # friends) - not helpers.fake, which is the one the advisory is about.
   '@faker-js/faker': '^10.5.0'
-  # @grafana/data (and so everything Grafana-related here) pins dompurify to exactly 3.4.18, which
-  # has a high-severity advisory (GHSA-hrxw-jjj6-2g2j). 3.5.0 is a minor bump on the same 3.x API.
-  # Scoped to the vulnerable range, so it does nothing once @grafana/data asks for a patched version.
-  dompurify@<3.5.0: ^3.5.0
   # i18next-cli (used by `pnpm i18n-extract`) pins minimatch to exactly 11.0.9, which has a
   # low-severity advisory (GHSA-3924-r96c-gp9w). 11.0.10 is a patch bump on the same major.
   # Scoped to the vulnerable range, so it does nothing once i18next-cli asks for a patched version.
