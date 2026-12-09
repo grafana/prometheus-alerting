@@ -7,28 +7,22 @@ verifyDepsBeforeRun: install
 # Renovate opens a security update for a version newer than that, it adds that version to
 # minimumReleaseAgeExclude itself. Delete the entry once the version is older than 3 days.
 minimumReleaseAge: 4320
-
 # Security overrides only stay while something still asks for a vulnerable version. To check
 # whether one is still needed, delete it, resolve from scratch (`pnpm install --lockfile-only`
 # without a lockfile) and run `pnpm audit`.
 overrides:
   # i18next 25.x prints a console ad for its paid Locize product on every init (which
   # @grafana/i18n triggers lazily and without opting out) - 26.x dropped the ad entirely.
-  'i18next': '^26.0.0'
+  'i18next': '^27.0.0'
   # Transitive-only advisory, reached through test tooling. faker never patched the 9.x line, so
   # this crosses a major. @grafana/alerting only pulls faker in for its mock factories, and those
   # stick to APIs that 10.x kept (helpers.arrayElement, number.int, string.alphanumeric and
   # friends) - not helpers.fake, which is the one the advisory is about.
   '@faker-js/faker': '^10.5.0'
-  # Crosses a major, reached only through @grafana/sign-plugin > proxy-agent > get-uri, which still
-  # asks for ^5. 6.0.0 only changed one default: the server can no longer send a transfer to a
-  # different host unless the client allows it, and get-uri never needs that.
-  basic-ftp@<6.2.1: ^6.2.1
-  # Crosses a major, reached only through @typescript-eslint/typescript-estree (pulled in by
-  # @grafana/i18n's lint helpers), which still asks for ^10. 11.0.0 only raised the minimum Node
-  # version; the named `minimatch` / `Minimatch` exports typescript-estree uses are unchanged.
-  # Scoped to 10.x so the old copy eslint uses (3.x, CommonJS API) is left alone.
-  minimatch@>=10.0.0 <11.0.1: ^11.0.1
+  # i18next-cli (used by `pnpm i18n-extract`) pins minimatch to exactly 11.0.9, which has a
+  # low-severity advisory (GHSA-3924-r96c-gp9w). 11.0.10 is a patch bump on the same major.
+  # Scoped to the vulnerable range, so it does nothing once i18next-cli asks for a patched version.
+  minimatch@>=11.0.6 <11.0.10: ^11.0.10
 
 auditConfig:
   ignoreGhsas:
