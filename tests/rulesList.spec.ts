@@ -158,8 +158,10 @@ test.describe('Rules List Filtering - Integration', () => {
 
   test('should filter rules by namespace', async ({ rulesListPage }) => {
     await rulesListPage.filterByNamespace('e2e-test-namespace');
-    const ruleCount = await rulesListPage.getRuleCount();
-    expect(ruleCount).toBeGreaterThan(0);
+    // Wait for a rule we know lives in this namespace. Counting rows right away is not enough: the
+    // loading placeholders are rows too, and the grouped view's rows are still on screen for a moment.
+    // DuplicatePositionRule comes from a static group that no test changes.
+    await expect(rulesListPage.getRuleRows('DuplicatePositionRule').first()).toBeVisible();
   });
 
   test('should use free text as a rule name substring filter', async ({ rulesListPage }) => {
