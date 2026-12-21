@@ -18,7 +18,7 @@ permissions: {}
 jobs:
   build:
     name: Build & test
-    uses: grafana/plugin-ci-workflows/.github/workflows/ci.yml@ci-cd-workflows/v13.0.1
+    uses: grafana/plugin-ci-workflows/.github/workflows/ci.yml@ci-cd-workflows/v13.0.2
     permissions:
       contents: read
       id-token: write
