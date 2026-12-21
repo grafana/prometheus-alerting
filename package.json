@@ -67,7 +67,7 @@
     "rspack-plugin-virtual-module": "1.0.1",
     "sass": "1.109.0",
     "sass-loader": "16.0.8",
-    "ts-checker-rspack-plugin": "1.9.1",
+    "ts-checker-rspack-plugin": "2.0.1",
     "typescript": "6.0.3",
     "vite": "8.4.2",
     "vitest": "5.1.2",
