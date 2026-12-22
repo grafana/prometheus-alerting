@@ -20,6 +20,10 @@ overrides:
   # stick to APIs that 10.x kept (helpers.arrayElement, number.int, string.alphanumeric and
   # friends) - not helpers.fake, which is the one the advisory is about.
   '@faker-js/faker': '^10.5.0'
+  # @grafana/data (pulled in by every @grafana/* package) pins papaparse to exactly 5.5.3, so a
+  # lockfile update can't move it. 5.7.1 is a patch/minor step within the same major, only used for
+  # CSV parsing, and the override stops applying once @grafana/data asks for 5.7.1 or newer.
+  papaparse@<5.7.1: ^5.7.1
 
 auditConfig:
   ignoreGhsas:
