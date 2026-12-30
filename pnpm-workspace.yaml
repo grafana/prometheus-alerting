@@ -24,6 +24,11 @@ overrides:
   # lockfile update can't move it. 5.7.1 is a patch/minor step within the same major, only used for
   # CSV parsing, and the override stops applying once @grafana/data asks for 5.7.1 or newer.
   papaparse@<5.7.1: ^5.7.1
+  # @grafana/faro-web-sdk (pulled in by @grafana/runtime) pins ua-parser-js to exactly 1.0.41, so a
+  # lockfile update can't move it. 1.0.42 is a patch release within the same major, used only to
+  # read the browser's user agent string for telemetry, and the override stops applying once
+  # faro-web-sdk asks for 1.0.42 or newer.
+  ua-parser-js@<1.0.42: ^1.0.42
 
 auditConfig:
   ignoreGhsas:
